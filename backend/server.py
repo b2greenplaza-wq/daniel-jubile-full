@@ -488,6 +488,54 @@ async def get_exchange_rates():
         rates = DEFAULT_RATES
     return rates
 
+# ============ REVIEW ROUTES ============
+
+@api_router.post("/reviews")
+async def create_review(data: dict):
+    review = {
+        "id": str(uuid.uuid4()),
+        "product_id": data.get("product_id", ""),
+        "customer_name": data.get("customer_name", "Anonymous"),
+        "rating": min(5, max(1, int(data.get("rating", 5)))),
+        "title": data.get("title", ""),
+        "text": data.get("text", ""),
+        "images": data.get("images", []),
+        "approved": True,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.reviews.insert_one(review)
+    return {k: v for k, v in review.items() if k != "_id"}
+
+@api_router.get("/reviews")
+async def get_reviews(product_id: Optional[str] = None, limit: int = 50):
+    query = {"approved": True}
+    if product_id:
+        query["product_id"] = product_id
+    reviews = await db.reviews.find(query, {"_id": 0}).sort("created_at", -1).limit(limit).to_list(limit)
+    avg_pipeline = [{"$match": query}, {"$group": {"_id": None, "avg": {"$avg": "$rating"}, "count": {"$sum": 1}}}]
+    avg_result = await db.reviews.aggregate(avg_pipeline).to_list(1)
+    avg_rating = round(avg_result[0]["avg"], 1) if avg_result else 0
+    total = avg_result[0]["count"] if avg_result else 0
+    return {"reviews": reviews, "avg_rating": avg_rating, "total": total}
+
+@api_router.get("/admin/reviews")
+async def get_admin_reviews(user=Depends(get_admin_user)):
+    reviews = await db.reviews.find({}, {"_id": 0}).sort("created_at", -1).to_list(200)
+    return {"reviews": reviews}
+
+@api_router.put("/admin/reviews/{review_id}")
+async def update_review(review_id: str, data: dict, user=Depends(get_admin_user)):
+    data.pop("_id", None)
+    data.pop("id", None)
+    data["updated_at"] = datetime.now(timezone.utc).isoformat()
+    await db.reviews.update_one({"id": review_id}, {"$set": data})
+    return await db.reviews.find_one({"id": review_id}, {"_id": 0})
+
+@api_router.delete("/admin/reviews/{review_id}")
+async def delete_review(review_id: str, user=Depends(get_admin_user)):
+    await db.reviews.delete_one({"id": review_id})
+    return {"status": "deleted"}
+
 # ============ ADMIN ROUTES ============
 
 @api_router.get("/admin/stats")
