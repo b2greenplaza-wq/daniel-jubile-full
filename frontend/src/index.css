@@ -62,7 +62,7 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer base {
   * {
-    border-color: rgba(212, 175, 55, 0.15);
+    border-color: rgba(212, 168, 83, 0.15);
   }
 }
 
@@ -74,22 +74,22 @@ h1, h2, h3, h4, h5, h6 {
   background: #2E0812;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(212, 168, 83, 0.3);
   border-radius: 20px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.5);
+  background: rgba(212, 168, 83, 0.5);
 }
 
 /* Selection */
 ::selection {
-  background: rgba(212, 175, 55, 0.3);
+  background: rgba(212, 168, 83, 0.3);
   color: #E8DCD0;
 }
 
 /* Focus styles */
 *:focus-visible {
-  outline: 2px solid rgba(212, 175, 55, 0.5);
+  outline: 2px solid rgba(212, 168, 83, 0.5);
   outline-offset: 2px;
   border-radius: 20px;
 }
