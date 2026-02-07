@@ -58,6 +58,7 @@ function App() {
               <Route path="/admin/products" element={<ProtectedRoute><AdminProducts /></ProtectedRoute>} />
               <Route path="/admin/orders" element={<ProtectedRoute><AdminOrders /></ProtectedRoute>} />
               <Route path="/admin/promotions" element={<ProtectedRoute><AdminPromotions /></ProtectedRoute>} />
+              <Route path="/admin/reviews" element={<ProtectedRoute><AdminReviews /></ProtectedRoute>} />
               <Route path="/admin/chat" element={<ProtectedRoute><AdminChat /></ProtectedRoute>} />
             </Routes>
           </CurrencyProvider>
