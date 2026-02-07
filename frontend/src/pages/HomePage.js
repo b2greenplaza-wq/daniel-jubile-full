@@ -1,27 +1,47 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { ChatWidget } from "@/components/ChatWidget";
-import { ArrowRight, Diamond, Shield, Truck, Award } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Diamond, Shield, Truck, Star } from "lucide-react";
+import { useCurrency } from "@/context/CurrencyContext";
 import axios from "axios";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/jjic12zi_Daniel%20Jubile%20logo%20new.jpg";
+const WORKSHOP_1 = "https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/5hhd5ulc_Change_this_photo_4k_202601101115.jpeg";
+const WORKSHOP_2 = "https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/pnkyyuxc_Change_this_photo_4k_202601101118.jpeg";
 
 export default function HomePage() {
   const [featured, setFeatured] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const scrollRef = useRef(null);
+  const { formatPrice } = useCurrency();
 
   useEffect(() => {
-    document.title = "Daniel Jubile | Luxury Jewelry - Timeless Elegance";
+    document.title = "House of Daniel Jubile | Luxury Handcrafted Jewelry Since 1998";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Discover exquisite luxury jewelry by Daniel Jubile. Handcrafted diamond rings, necklaces, earrings & bracelets. Worldwide shipping. Certified authentic.");
-    axios.get(`${API}/products?featured=true&limit=8`)
-      .then(res => setFeatured(res.data.products))
-      .catch(console.error)
-      .finally(() => setLoading(false));
+    if (meta) meta.setAttribute("content", "Discover exquisite handcrafted luxury jewelry by Daniel Jubile. Est. 1998. Diamond rings, necklaces, earrings & bracelets. Worldwide shipping.");
+    Promise.all([
+      axios.get(`${API}/products?featured=true&limit=8`),
+      axios.get(`${API}/products?limit=50`),
+      axios.get(`${API}/reviews?limit=10`)
+    ]).then(([feat, all, rev]) => {
+      setFeatured(feat.data.products);
+      setAllProducts(all.data.products);
+      setReviews(rev.data.reviews || []);
+    }).catch(console.error).finally(() => setLoading(false));
   }, []);
+
+  const scrollProducts = (dir) => {
+    if (scrollRef.current) {
+      const amount = dir === "left" ? -350 : 350;
+      scrollRef.current.scrollBy({ left: amount, behavior: "smooth" });
+    }
+  };
 
   const categories = [
     { name: "Rings", slug: "rings", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&auto=format" },
@@ -30,12 +50,13 @@ export default function HomePage() {
     { name: "Bracelets", slug: "bracelets", image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format" },
   ];
 
-  const features = [
-    { icon: Diamond, title: "Exceptional Craftsmanship", desc: "Every piece is meticulously handcrafted by master artisans" },
-    { icon: Shield, title: "Certified Authentic", desc: "All gemstones come with independent certification" },
-    { icon: Truck, title: "Worldwide Delivery", desc: "Insured shipping to over 180 countries" },
-    { icon: Award, title: "Lifetime Guarantee", desc: "Our commitment to quality lasts a lifetime" },
-  ];
+  const renderStars = (count) => (
+    <div className="flex gap-0.5">
+      {[1,2,3,4,5].map(i => (
+        <Star key={i} size={14} className={i <= count ? "text-[#C4A265] fill-[#C4A265]" : "text-[#C4A265]/20"} />
+      ))}
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[#6B1530]">
@@ -45,18 +66,16 @@ export default function HomePage() {
       <section data-testid="hero-section" className="relative h-[100vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1626122509259-ea8e0a136ada?w=1920&auto=format"
-            alt="Daniel Jubile luxury jewelry collection showcase" className="w-full h-full object-cover animate-slow-zoom" />
+            alt="Daniel Jubile luxury jewelry collection" className="w-full h-full object-cover animate-slow-zoom" />
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-          <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-6 animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }}>
-            Luxury Jewelry House
+          <img src={LOGO_URL} alt="House of Daniel Jubile Paris" className="h-24 md:h-32 w-auto mx-auto mb-8 rounded-[16px] animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }} />
+          <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
+            Handcrafted Luxury Since 1998
           </p>
-          <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl lg:text-8xl text-[#E8DCD0] leading-[1.1] mb-6 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
-            Daniel <span className="italic text-[#C4A265]">Jubile</span>
-          </h1>
           <p className="text-[#E8DCD0]/60 text-base md:text-lg tracking-wide leading-relaxed mb-10 max-w-xl mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
-            Where timeless artistry meets modern luxury. Discover extraordinary pieces crafted for extraordinary moments.
+            Where timeless artistry meets modern luxury. Every piece handcrafted with passion for extraordinary moments.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.8s", animationFillMode: "forwards" }}>
             <Link to="/shop" data-testid="hero-shop-btn"
@@ -71,10 +90,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Categories */}
-      <section data-testid="categories-section" className="py-24 md:py-32">
+      {/* Scrollable Products Showcase */}
+      <section data-testid="products-showcase" className="py-20 md:py-28">
         <div className="container-luxury">
-          <div className="text-center mb-16">
+          <div className="flex items-center justify-between mb-10">
+            <div>
+              <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-2">The Collection</p>
+              <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Our Pieces</h2>
+            </div>
+            <div className="flex gap-2">
+              <button data-testid="scroll-left-btn" onClick={() => scrollProducts("left")}
+                className="w-10 h-10 rounded-full border border-[#C4A265]/30 flex items-center justify-center text-[#C4A265] hover:bg-[#C4A265]/10 transition-colors">
+                <ChevronLeft size={18} />
+              </button>
+              <button data-testid="scroll-right-btn" onClick={() => scrollProducts("right")}
+                className="w-10 h-10 rounded-full border border-[#C4A265]/30 flex items-center justify-center text-[#C4A265] hover:bg-[#C4A265]/10 transition-colors">
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div ref={scrollRef} className="flex gap-5 overflow-x-auto pb-6 px-6 md:px-12 scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}>
+          <style>{`[data-testid="products-showcase"] div::-webkit-scrollbar { display: none; }`}</style>
+          {allProducts.map((p) => (
+            <div key={p.id} className="flex-shrink-0 w-[280px] md:w-[300px]">
+              <ProductCard product={p} />
+            </div>
+          ))}
+        </div>
+        <div className="container-luxury text-center mt-8">
+          <Link to="/shop" data-testid="view-all-btn"
+            className="inline-flex items-center gap-2 border border-[#C4A265]/40 text-[#C4A265] rounded-full px-8 py-3.5 text-sm tracking-wider hover:bg-[#C4A265]/10 transition-colors duration-300">
+            View All Pieces <ArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section data-testid="categories-section" className="py-20 bg-[#571224]/40">
+        <div className="container-luxury">
+          <div className="text-center mb-14">
             <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Collections</p>
             <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Shop by Category</h2>
           </div>
@@ -94,51 +149,99 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section data-testid="featured-section" className="py-24 bg-[#571224]/30">
+      {/* Our Story */}
+      <section data-testid="story-section" className="py-24 md:py-32">
         <div className="container-luxury">
-          <div className="text-center mb-16">
-            <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Curated Selection</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Featured Pieces</h2>
-          </div>
-          {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[1,2,3,4].map(i => (
-                <div key={i} className="aspect-square rounded-[24px] bg-[#571224] animate-pulse" />
-              ))}
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-4">Our Story</p>
+              <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0] mb-6 leading-tight">
+                Born from Passion,<br />Crafted by Hand
+              </h2>
+              <div className="space-y-4 text-[#E8DCD0]/55 text-sm leading-relaxed tracking-wide">
+                <p>
+                  Growing up in my uncle's jewelry shop, I didn't just see gold and silver. I watched couples find the piece that would symbolize their forever. Those moments sparked a fire in me.
+                </p>
+                <p>
+                  I spent years mastering every aspect of the craft -- from the chemistry of alloys to the physics of casting. Today, my hands touch every step: the designing, the wax carving, the metal casting, and the final high-gloss polishing.
+                </p>
+                <p className="text-[#C4A265]/80 italic font-['Playfair_Display'] text-base">
+                  "When I carve a ring, I know it might end up on the finger of a bride, or mark a special anniversary. It becomes a beautiful part of your life."
+                </p>
+              </div>
+              <Link to="/contact" className="inline-flex items-center gap-2 text-[#C4A265] text-sm tracking-wider mt-6 hover:gap-3 transition-all duration-300">
+                Learn More <ArrowRight size={14} />
+              </Link>
             </div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {featured.map((p, i) => (
-                <div key={p.id} className="animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}>
-                  <ProductCard product={p} />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-4">
+                <div className="rounded-[24px] overflow-hidden aspect-[3/4]">
+                  <img src={WORKSHOP_1} alt="Daniel Jubile master craftsman at work - jewelry making process" className="w-full h-full object-cover" loading="lazy" />
                 </div>
-              ))}
+              </div>
+              <div className="space-y-4 pt-8">
+                <div className="rounded-[24px] overflow-hidden aspect-[3/4]">
+                  <img src={WORKSHOP_2} alt="Daniel Jubile precision diamond setting and inspection" className="w-full h-full object-cover" loading="lazy" />
+                </div>
+              </div>
             </div>
-          )}
-          <div className="text-center mt-12">
-            <Link to="/shop" data-testid="view-all-btn"
-              className="inline-flex items-center gap-2 border border-[#C4A265]/40 text-[#C4A265] rounded-full px-8 py-3.5 text-sm tracking-wider hover:bg-[#C4A265]/10 transition-colors duration-300">
-              View All Pieces <ArrowRight size={16} />
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section data-testid="features-section" className="py-24 md:py-32">
+      {/* Trust Features */}
+      <section className="py-16 bg-[#3A0A18]">
         <div className="container-luxury">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {features.map((f, i) => (
-              <div key={f.title} className="flex flex-col items-center text-center p-6 rounded-[24px] border border-[#C4A265]/5 hover:border-[#C4A265]/15 transition-colors duration-500 animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.15}s`, animationFillMode: "forwards" }}>
-                <div className="w-14 h-14 rounded-full bg-[#C4A265]/10 flex items-center justify-center mb-5">
-                  <f.icon size={24} className="text-[#C4A265]" />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { icon: Diamond, title: "Handcrafted", desc: "Every piece made by hand since 1998" },
+              { icon: Shield, title: "Certified", desc: "Independent gemstone certification" },
+              { icon: Truck, title: "Worldwide", desc: "Insured shipping to 180+ countries" },
+              { icon: Star, title: "5-Star Rated", desc: "Trusted by collectors worldwide" },
+            ].map((f, i) => (
+              <div key={f.title} className="flex flex-col items-center text-center p-5 rounded-[24px] border border-[#C4A265]/5 hover:border-[#C4A265]/15 transition-colors duration-500">
+                <div className="w-12 h-12 rounded-full bg-[#C4A265]/10 flex items-center justify-center mb-4">
+                  <f.icon size={20} className="text-[#C4A265]" />
                 </div>
-                <h3 className="font-['Playfair_Display'] text-base mb-2 text-[#E8DCD0]">{f.title}</h3>
-                <p className="text-[#E8DCD0]/40 text-xs leading-relaxed tracking-wide">{f.desc}</p>
+                <h3 className="font-['Playfair_Display'] text-base mb-1.5 text-[#E8DCD0]">{f.title}</h3>
+                <p className="text-[#E8DCD0]/35 text-xs leading-relaxed tracking-wide">{f.desc}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews */}
+      <section data-testid="reviews-section" className="py-24 md:py-32">
+        <div className="container-luxury">
+          <div className="text-center mb-14">
+            <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Testimonials</p>
+            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">What Our Clients Say</h2>
+          </div>
+          {reviews.length > 0 ? (
+            <div className="grid md:grid-cols-3 gap-6">
+              {reviews.slice(0, 6).map((r, i) => (
+                <div key={r.id} data-testid={`review-card-${r.id}`}
+                  className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[24px] p-7 animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}>
+                  {renderStars(r.rating)}
+                  {r.title && <h4 className="font-['Playfair_Display'] text-base text-[#E8DCD0] mt-3 mb-2">{r.title}</h4>}
+                  <p className="text-[#E8DCD0]/50 text-sm leading-relaxed mb-4">{r.text}</p>
+                  {r.images?.length > 0 && (
+                    <div className="flex gap-2 mb-4">
+                      {r.images.map((img, idx) => (
+                        <div key={idx} className="w-16 h-16 rounded-[12px] overflow-hidden">
+                          <img src={img} alt="Customer review photo" className="w-full h-full object-cover" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <p className="text-[#C4A265] text-xs tracking-wider font-medium">{r.customer_name}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-[#E8DCD0]/30">No reviews yet</p>
+          )}
         </div>
       </section>
 
@@ -146,7 +249,7 @@ export default function HomePage() {
       <section className="py-24 bg-[#3A0A18]">
         <div className="container-luxury text-center">
           <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl text-[#E8DCD0] mb-6">Begin Your Story</h2>
-          <p className="text-[#E8DCD0]/50 text-base md:text-lg max-w-xl mx-auto mb-10 tracking-wide leading-relaxed">
+          <p className="text-[#E8DCD0]/50 text-base max-w-xl mx-auto mb-10 tracking-wide leading-relaxed">
             Every masterpiece begins with a vision. Let us craft something extraordinary for you.
           </p>
           <Link to="/contact" className="bg-[#C4A265] text-[#3A0A18] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#D4C5A8] transition-colors duration-300">
