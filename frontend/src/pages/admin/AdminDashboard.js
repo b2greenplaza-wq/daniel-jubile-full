@@ -97,6 +97,7 @@ export default function AdminDashboard() {
     { label: "Revenue", value: `$${(stats.revenue || 0).toLocaleString()}`, color: "text-[#C4A265]" },
     { label: "Active Chats", value: stats.active_chats || 0, color: "text-[#E8DCD0]" },
     { label: "Items on Sale", value: stats.on_sale || 0, color: "text-[#C4A265]" },
+    { label: "Reviews", value: stats.reviews || 0, color: "text-[#E8DCD0]" },
   ];
 
   return (
