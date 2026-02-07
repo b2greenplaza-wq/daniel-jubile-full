@@ -21,6 +21,7 @@ export default function ProductDetailPage() {
   const [adding, setAdding] = useState(false);
   const [reviews, setReviews] = useState([]);
   const [reviewForm, setReviewForm] = useState({ customer_name: "", rating: 5, title: "", text: "" });
+  const [reviewImages, setReviewImages] = useState([]);
   const [submittingReview, setSubmittingReview] = useState(false);
   const { addToCart } = useCart();
   const { formatPrice } = useCurrency();
