@@ -172,7 +172,6 @@ export default function AdminProducts() {
             </button>
           </div>
         )}
-        </div>
 
         {/* Product Form */}
         {showForm && (
