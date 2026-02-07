@@ -369,6 +369,111 @@ class DanielJubileAPITester:
         else:
             self.log(f"❌ No products available for checkout test", "FAIL")
 
+    def test_reviews_api(self):
+        """Test review system endpoints"""
+        self.log("=== Testing Reviews API ===")
+        
+        # Get existing reviews
+        success, response = self.run_test(
+            "Get All Reviews",
+            "GET",
+            "/reviews",
+            200
+        )
+        
+        if success:
+            reviews = response.get('reviews', [])
+            avg_rating = response.get('avg_rating', 0)
+            total = response.get('total', 0)
+            self.log(f"✅ Found {len(reviews)} reviews (avg: {avg_rating}, total: {total})", "SUCCESS")
+        
+        # Get products to test review creation
+        success, products_response = self.run_test("Get Products for Review Test", "GET", "/products?limit=1", 200)
+        
+        if success and products_response.get('products'):
+            product = products_response['products'][0]
+            product_id = product.get('id')
+            
+            # Create a new review
+            test_review = {
+                "product_id": product_id,
+                "customer_name": "Test Customer API",
+                "rating": 5,
+                "title": "Excellent Product Test",
+                "text": "This is a test review created via API testing. Product quality is amazing!"
+            }
+            
+            success, created_review = self.run_test(
+                "Create Review",
+                "POST",
+                "/reviews",
+                200,
+                data=test_review
+            )
+            
+            if success and created_review.get('id'):
+                review_id = created_review['id']
+                self.log(f"✅ Review created successfully - ID: {review_id}", "SUCCESS")
+                
+                # Test product-specific reviews
+                success, product_reviews = self.run_test(
+                    "Get Product Reviews",
+                    "GET",
+                    f"/reviews?product_id={product_id}",
+                    200
+                )
+                
+                if success:
+                    product_review_list = product_reviews.get('reviews', [])
+                    self.log(f"✅ Found {len(product_review_list)} reviews for product", "SUCCESS")
+            else:
+                self.log(f"❌ Failed to create review", "FAIL")
+        else:
+            self.log(f"❌ No products available for review testing", "FAIL")
+
+    def test_admin_reviews_management(self):
+        """Test admin review management endpoints"""
+        if not self.token:
+            self.log("❌ No admin token available for review management test", "FAIL")
+            return
+            
+        self.log("=== Testing Admin Reviews Management ===")
+        
+        # Get admin reviews list
+        success, response = self.run_test(
+            "Get Admin Reviews",
+            "GET",
+            "/admin/reviews",
+            200
+        )
+        
+        if success:
+            reviews = response.get('reviews', [])
+            self.log(f"✅ Admin reviews retrieved - {len(reviews)} reviews", "SUCCESS")
+            
+            if reviews:
+                # Test updating a review
+                review_id = reviews[0]['id']
+                update_data = {
+                    "approved": True,
+                    "text": "Updated review text for testing"
+                }
+                
+                success, updated_review = self.run_test(
+                    "Update Review",
+                    "PUT",
+                    f"/admin/reviews/{review_id}",
+                    200,
+                    data=update_data
+                )
+                
+                if success:
+                    self.log(f"✅ Review updated successfully", "SUCCESS")
+                else:
+                    self.log(f"❌ Failed to update review", "FAIL")
+        else:
+            self.log(f"❌ Failed to retrieve admin reviews", "FAIL")
+
     def test_admin_product_management(self):
         """Test admin product CRUD operations"""
         if not self.token:
@@ -413,6 +518,21 @@ class DanielJubileAPITester:
             
             if success:
                 self.log(f"✅ Product updated successfully", "SUCCESS")
+                
+                # Test bulk update
+                success, bulk_response = self.run_test(
+                    "Bulk Update Products",
+                    "PUT",
+                    "/admin/products/bulk-update",
+                    200,
+                    data={
+                        "product_ids": [product_id],
+                        "updates": {"stock": 10, "featured": True}
+                    }
+                )
+                
+                if success:
+                    self.log(f"✅ Bulk product update successful", "SUCCESS")
                 
                 # Delete the test product
                 success, delete_response = self.run_test(
