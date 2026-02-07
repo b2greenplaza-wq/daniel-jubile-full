@@ -469,7 +469,8 @@ class DanielJubileAPITester:
         if self.failed_tests:
             self.log("\n❌ FAILED TESTS:")
             for test in self.failed_tests:
-                self.log(f"  - {test['name']}: {test.get('error', f'{test.get('method')} {test.get('endpoint')} expected {test.get('expected')} got {test.get('actual')}")}")
+                error_msg = test.get('error', f"{test.get('method')} {test.get('endpoint')} expected {test.get('expected')} got {test.get('actual')}")
+                self.log(f"  - {test['name']}: {error_msg}")
         
         return self.tests_passed == self.tests_run
 
