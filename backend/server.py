@@ -561,6 +561,21 @@ async def create_product(data: ProductCreate, user=Depends(get_admin_user)):
     created = await db.products.find_one({"id": product["id"]}, {"_id": 0})
     return created
 
+@api_router.put("/admin/products/bulk-update")
+async def bulk_update_products(data: BulkUpdateRequest, user=Depends(get_admin_user)):
+    updates = {k: v for k, v in data.updates.items() if k not in ["_id", "id"]}
+    updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+    result = await db.products.update_many({"id": {"$in": data.product_ids}}, {"$set": updates})
+    return {"modified": result.modified_count}
+
+@api_router.put("/admin/products/bulk-sale")
+async def bulk_toggle_sale(data: SaleToggleRequest, user=Depends(get_admin_user)):
+    result = await db.products.update_many(
+        {"id": {"$in": data.product_ids}},
+        {"$set": {"sale_active": data.sale_active, "sale_percent": data.sale_percent, "updated_at": datetime.now(timezone.utc).isoformat()}}
+    )
+    return {"modified": result.modified_count}
+
 @api_router.put("/admin/products/{product_id}")
 async def update_product(product_id: str, data: dict, user=Depends(get_admin_user)):
     data.pop("_id", None)
@@ -578,21 +593,6 @@ async def delete_product(product_id: str, user=Depends(get_admin_user)):
     if result.deleted_count == 0:
         raise HTTPException(404, "Product not found")
     return {"status": "deleted"}
-
-@api_router.put("/admin/products/bulk-update")
-async def bulk_update_products(data: BulkUpdateRequest, user=Depends(get_admin_user)):
-    updates = {k: v for k, v in data.updates.items() if k not in ["_id", "id"]}
-    updates["updated_at"] = datetime.now(timezone.utc).isoformat()
-    result = await db.products.update_many({"id": {"$in": data.product_ids}}, {"$set": updates})
-    return {"modified": result.modified_count}
-
-@api_router.put("/admin/products/bulk-sale")
-async def bulk_toggle_sale(data: SaleToggleRequest, user=Depends(get_admin_user)):
-    result = await db.products.update_many(
-        {"id": {"$in": data.product_ids}},
-        {"$set": {"sale_active": data.sale_active, "sale_percent": data.sale_percent, "updated_at": datetime.now(timezone.utc).isoformat()}}
-    )
-    return {"modified": result.modified_count}
 
 @api_router.post("/admin/upload-image")
 async def upload_image(data: dict, user=Depends(get_admin_user)):
