@@ -547,7 +547,8 @@ async def get_admin_stats(user=Depends(get_admin_user)):
     revenue = rev[0]["total"] if rev else 0
     active_chats = await db.chat_rooms.count_documents({"status": "active"})
     on_sale = await db.products.count_documents({"sale_active": True})
-    return {"products": products, "orders": orders, "revenue": round(revenue, 2), "active_chats": active_chats, "on_sale": on_sale}
+    reviews_count = await db.reviews.count_documents({})
+    return {"products": products, "orders": orders, "revenue": round(revenue, 2), "active_chats": active_chats, "on_sale": on_sale, "reviews": reviews_count}
 
 @api_router.post("/admin/products")
 async def create_product(data: ProductCreate, user=Depends(get_admin_user)):
