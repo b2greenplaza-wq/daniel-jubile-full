@@ -33,6 +33,13 @@ Build a high-end luxury e-commerce platform for "House of Daniel Jubile" jewelry
 - Removed manual currency selector (auto-detect via locale)
 - Fixed bulk-update API route ordering
 
+### Iteration 3 - Design Refinement & Review Images
+- Hero shows shining gold "Daniel Jubile" text blending with background (no boxed logo)
+- Updated color palette to exact logo match (#5B1B29 primary, #D4A853 gold with shimmer)
+- Added CSS gold-shine animation for text, sale badges, and buttons
+- Review image uploads (customers can attach up to 4 photos)
+- Logo image only in navbar/footer, hero uses styled text with gold gradient
+
 ## Contact Info
 - Email: Inquiries@danieljubile.com
 - Phone: +447717003107
