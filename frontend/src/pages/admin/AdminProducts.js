@@ -14,6 +14,10 @@ export default function AdminProducts() {
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [selected, setSelected] = useState([]);
+  const [bulkEditMode, setBulkEditMode] = useState(false);
+  const [bulkPrice, setBulkPrice] = useState("");
+  const [bulkStock, setBulkStock] = useState("");
+  const [bulkCategory, setBulkCategory] = useState("");
   const [form, setForm] = useState({
     name: "", description: "", category: "rings", base_price: 0, stock: 0,
     images: [], variations: [], alt_text: "", featured: false
