@@ -210,6 +210,24 @@ export default function ProductDetailPage() {
                   placeholder="Review Title" className="w-full bg-[#2E0812] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[16px] px-4 py-3 text-sm outline-none focus:border-[#D4A853]/40" />
                 <textarea data-testid="review-text-input" value={reviewForm.text} onChange={e => setReviewForm(p => ({...p, text: e.target.value}))}
                   placeholder="Share your experience..." rows={4} required className="w-full bg-[#2E0812] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[16px] px-4 py-3 text-sm outline-none focus:border-[#D4A853]/40 resize-none" />
+                <div>
+                  <p className="text-xs text-[#E8DCD0]/40 mb-2">Add Photos (optional)</p>
+                  <div className="flex flex-wrap gap-2 mb-2">
+                    {reviewImages.map((img, i) => (
+                      <div key={i} className="relative w-14 h-14 rounded-[10px] overflow-hidden">
+                        <img src={img} alt="" className="w-full h-full object-cover" />
+                        <button type="button" onClick={() => setReviewImages(prev => prev.filter((_,idx) => idx !== i))}
+                          className="absolute top-0.5 right-0.5 bg-red-500/80 text-white w-4 h-4 rounded-full flex items-center justify-center text-[8px]">x</button>
+                      </div>
+                    ))}
+                    {reviewImages.length < 4 && (
+                      <label className="w-14 h-14 rounded-[10px] border border-dashed border-[#D4A853]/25 flex items-center justify-center cursor-pointer hover:border-[#D4A853]/40 transition-colors">
+                        <span className="text-[#D4A853]/40 text-lg">+</span>
+                        <input data-testid="review-image-upload" type="file" accept="image/*" onChange={handleReviewImageUpload} className="hidden" />
+                      </label>
+                    )}
+                  </div>
+                </div>
                 <button data-testid="submit-review-btn" type="submit" disabled={submittingReview}
                   className="w-full bg-[#D4A853] text-[#2E0812] rounded-full py-3 text-sm font-medium tracking-wider hover:bg-[#EACF8F] transition-colors disabled:opacity-50">
                   {submittingReview ? "Submitting..." : "Submit Review"}
