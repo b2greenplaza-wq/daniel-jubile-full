@@ -33,9 +33,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[#6B1530] flex items-center justify-center p-6">
       <div data-testid="admin-login-form" className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="font-['Playfair_Display'] text-3xl text-[#E8DCD0] mb-2">
-            Daniel <span className="text-[#C4A265]">Jubile</span>
-          </h1>
+          <img src="https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/jjic12zi_Daniel%20Jubile%20logo%20new.jpg"
+            alt="House of Daniel Jubile" className="h-20 w-auto mx-auto rounded-[14px] mb-4" />
           <p className="text-[#E8DCD0]/40 text-xs tracking-[0.2em] uppercase">Admin Portal</p>
         </div>
 
