@@ -135,7 +135,9 @@
 
 /* Sale badge */
 .sale-badge {
-  background: linear-gradient(135deg, #D4A853, #B8963F);
+  background: linear-gradient(110deg, #D4A853, #F0D88A, #D4A853);
+  background-size: 200% 100%;
+  animation: goldBtnShine 3s ease-in-out infinite;
   color: #2E0812;
   font-weight: 600;
   font-size: 0.75rem;
