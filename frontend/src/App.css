@@ -68,17 +68,17 @@
 
 /* Glass effect */
 .glass-burgundy {
-  background: rgba(93, 14, 40, 0.85);
+  background: rgba(91, 27, 41, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  border-bottom: 1px solid rgba(212, 168, 83, 0.12);
 }
 
 .glass-card {
-  background: rgba(74, 11, 32, 0.6);
+  background: rgba(74, 15, 30, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 168, 83, 0.08);
   border-radius: 24px;
 }
 
