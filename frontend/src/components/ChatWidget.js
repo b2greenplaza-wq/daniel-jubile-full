@@ -69,7 +69,7 @@ export const ChatWidget = () => {
   if (!open) {
     return (
       <button data-testid="chat-widget-toggle" onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-50 bg-[#D4AF37] text-[#2A0510] w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-glow hover:scale-110 transition-transform duration-300">
+        className="fixed bottom-6 right-24 z-[9999] bg-[#D4AF37] text-[#2A0510] w-14 h-14 rounded-full flex items-center justify-center shadow-xl btn-glow hover:scale-110 transition-transform duration-300">
         <MessageCircle size={24} />
       </button>
     );
