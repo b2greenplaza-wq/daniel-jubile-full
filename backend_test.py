@@ -566,10 +566,12 @@ class DanielJubileAPITester:
         self.test_cart_api()
         self.test_currency_api()
         self.test_chat_api()
+        self.test_reviews_api()
         
         if admin_login_success:
             self.test_admin_stats()
             self.test_admin_product_management()
+            self.test_admin_reviews_management()
             
         self.test_stripe_checkout()
         
