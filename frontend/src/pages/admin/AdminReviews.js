@@ -48,7 +48,7 @@ export default function AdminReviews() {
   };
 
   const renderStars = (count) => (
-    <div className="flex gap-0.5">{[1,2,3,4,5].map(i => <Star key={i} size={12} className={i <= count ? "text-[#C4A265] fill-[#C4A265]" : "text-[#C4A265]/20"} />)}</div>
+    <div className="flex gap-0.5">{[1,2,3,4,5].map(i => <Star key={i} size={12} className={i <= count ? "text-[#D4A853] fill-[#D4A853]" : "text-[#D4A853]/20"} />)}</div>
   );
 
   return (
@@ -56,41 +56,41 @@ export default function AdminReviews() {
       <div data-testid="admin-reviews" className="space-y-6">
         <p className="text-[#E8DCD0]/40 text-sm">Manage customer reviews. Edit text, toggle visibility, or remove reviews.</p>
 
-        <div className="bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] overflow-hidden">
+        <div className="bg-[#2E0812] border border-[#D4A853]/10 rounded-[24px] overflow-hidden">
           {loading ? (
             <div className="p-8 text-center text-[#E8DCD0]/30">Loading reviews...</div>
           ) : reviews.length === 0 ? (
             <div className="p-8 text-center text-[#E8DCD0]/30">No reviews yet</div>
           ) : (
-            <div className="divide-y divide-[#C4A265]/5">
+            <div className="divide-y divide-[#D4A853]/5">
               {reviews.map(r => (
                 <div key={r.id} data-testid={`admin-review-${r.id}`} className="p-5">
                   {editingId === r.id ? (
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
                         <input value={editForm.customer_name} onChange={e => setEditForm(p => ({...p, customer_name: e.target.value}))}
-                          className="bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[14px] px-3 py-2 text-sm outline-none flex-1" />
+                          className="bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] rounded-[14px] px-3 py-2 text-sm outline-none flex-1" />
                         <div className="flex gap-0.5">
                           {[1,2,3,4,5].map(i => (
                             <button key={i} onClick={() => setEditForm(p => ({...p, rating: i}))}>
-                              <Star size={16} className={i <= editForm.rating ? "text-[#C4A265] fill-[#C4A265]" : "text-[#C4A265]/20"} />
+                              <Star size={16} className={i <= editForm.rating ? "text-[#D4A853] fill-[#D4A853]" : "text-[#D4A853]/20"} />
                             </button>
                           ))}
                         </div>
                       </div>
                       <input value={editForm.title} onChange={e => setEditForm(p => ({...p, title: e.target.value}))} placeholder="Title"
-                        className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[14px] px-3 py-2 text-sm outline-none" />
+                        className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] rounded-[14px] px-3 py-2 text-sm outline-none" />
                       <textarea value={editForm.text} onChange={e => setEditForm(p => ({...p, text: e.target.value}))} rows={3}
-                        className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[14px] px-3 py-2 text-sm outline-none resize-none" />
+                        className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] rounded-[14px] px-3 py-2 text-sm outline-none resize-none" />
                       <div className="flex items-center gap-3">
                         <label className="flex items-center gap-2 cursor-pointer">
                           <input type="checkbox" checked={editForm.approved} onChange={e => setEditForm(p => ({...p, approved: e.target.checked}))} className="sr-only" />
-                          <div className={`w-4 h-4 rounded border flex items-center justify-center ${editForm.approved ? "bg-[#C4A265] border-[#C4A265]" : "border-[#C4A265]/30"}`}>
-                            {editForm.approved && <Check size={10} className="text-[#3A0A18]" />}
+                          <div className={`w-4 h-4 rounded border flex items-center justify-center ${editForm.approved ? "bg-[#D4A853] border-[#D4A853]" : "border-[#D4A853]/30"}`}>
+                            {editForm.approved && <Check size={10} className="text-[#2E0812]" />}
                           </div>
                           <span className="text-xs text-[#E8DCD0]/50">Approved</span>
                         </label>
-                        <button onClick={saveEdit} className="bg-[#C4A265] text-[#3A0A18] rounded-full px-4 py-1.5 text-xs font-medium">Save</button>
+                        <button onClick={saveEdit} className="bg-[#D4A853] text-[#2E0812] rounded-full px-4 py-1.5 text-xs font-medium">Save</button>
                         <button onClick={() => setEditingId(null)} className="text-[#E8DCD0]/30 text-xs">Cancel</button>
                       </div>
                     </div>
@@ -98,7 +98,7 @@ export default function AdminReviews() {
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-1">
-                          <span className="text-sm text-[#C4A265] font-medium">{r.customer_name}</span>
+                          <span className="text-sm text-[#D4A853] font-medium">{r.customer_name}</span>
                           {renderStars(r.rating)}
                           {!r.approved && <span className="text-[10px] bg-red-400/10 text-red-400 px-2 py-0.5 rounded-full">Hidden</span>}
                         </div>
@@ -113,7 +113,7 @@ export default function AdminReviews() {
                         )}
                       </div>
                       <div className="flex gap-2 flex-shrink-0">
-                        <button data-testid={`edit-review-${r.id}`} onClick={() => startEdit(r)} className="text-[#E8DCD0]/30 hover:text-[#C4A265]"><Pencil size={14} /></button>
+                        <button data-testid={`edit-review-${r.id}`} onClick={() => startEdit(r)} className="text-[#E8DCD0]/30 hover:text-[#D4A853]"><Pencil size={14} /></button>
                         <button data-testid={`delete-review-${r.id}`} onClick={() => deleteReview(r.id)} className="text-[#E8DCD0]/30 hover:text-red-400"><Trash2 size={14} /></button>
                       </div>
                     </div>

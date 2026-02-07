@@ -10,11 +10,11 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#6B1530]">
+    <div className="min-h-screen bg-[#5B1B29]">
       <Navbar />
       <section className="pt-28 pb-16 md:pt-36">
         <div className="container-luxury text-center">
-          <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Get in Touch</p>
+          <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-3">Get in Touch</p>
           <h1 data-testid="contact-title" className="font-['Playfair_Display'] text-4xl md:text-5xl text-[#E8DCD0] mb-4">Contact Us</h1>
           <p className="text-[#E8DCD0]/50 text-base max-w-xl mx-auto tracking-wide leading-relaxed">
             We're here to assist you with any enquiries about our collections, custom orders, or anything else.
@@ -26,13 +26,13 @@ export default function ContactPage() {
         <div className="container-luxury">
           <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
             <div data-testid="contact-info" className="space-y-8">
-              <div className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[24px] p-8">
+              <div className="bg-[#4A0F1E]/50 border border-[#D4A853]/10 rounded-[24px] p-8">
                 <h3 className="font-['Playfair_Display'] text-xl text-[#E8DCD0] mb-6">Reach Out</h3>
                 <div className="space-y-6">
                   <a href="mailto:Inquiries@danieljubile.com" data-testid="contact-email-link"
-                    className="flex items-start gap-4 text-[#E8DCD0]/60 hover:text-[#C4A265] transition-colors group">
-                    <div className="w-10 h-10 rounded-full bg-[#C4A265]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C4A265]/20 transition-colors">
-                      <Mail size={18} className="text-[#C4A265]" />
+                    className="flex items-start gap-4 text-[#E8DCD0]/60 hover:text-[#D4A853] transition-colors group">
+                    <div className="w-10 h-10 rounded-full bg-[#D4A853]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#D4A853]/20 transition-colors">
+                      <Mail size={18} className="text-[#D4A853]" />
                     </div>
                     <div>
                       <p className="text-xs tracking-[0.15em] uppercase text-[#E8DCD0]/30 mb-1">Email</p>
@@ -40,9 +40,9 @@ export default function ContactPage() {
                     </div>
                   </a>
                   <a href="tel:+447717003107" data-testid="contact-phone-link"
-                    className="flex items-start gap-4 text-[#E8DCD0]/60 hover:text-[#C4A265] transition-colors group">
-                    <div className="w-10 h-10 rounded-full bg-[#C4A265]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#C4A265]/20 transition-colors">
-                      <Phone size={18} className="text-[#C4A265]" />
+                    className="flex items-start gap-4 text-[#E8DCD0]/60 hover:text-[#D4A853] transition-colors group">
+                    <div className="w-10 h-10 rounded-full bg-[#D4A853]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#D4A853]/20 transition-colors">
+                      <Phone size={18} className="text-[#D4A853]" />
                     </div>
                     <div>
                       <p className="text-xs tracking-[0.15em] uppercase text-[#E8DCD0]/30 mb-1">Phone</p>
@@ -50,8 +50,8 @@ export default function ContactPage() {
                     </div>
                   </a>
                   <div className="flex items-start gap-4 text-[#E8DCD0]/60">
-                    <div className="w-10 h-10 rounded-full bg-[#C4A265]/10 flex items-center justify-center flex-shrink-0">
-                      <Clock size={18} className="text-[#C4A265]" />
+                    <div className="w-10 h-10 rounded-full bg-[#D4A853]/10 flex items-center justify-center flex-shrink-0">
+                      <Clock size={18} className="text-[#D4A853]" />
                     </div>
                     <div>
                       <p className="text-xs tracking-[0.15em] uppercase text-[#E8DCD0]/30 mb-1">Hours</p>
@@ -63,17 +63,17 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[24px] p-8">
+            <div className="bg-[#4A0F1E]/50 border border-[#D4A853]/10 rounded-[24px] p-8">
               <h3 className="font-['Playfair_Display'] text-xl text-[#E8DCD0] mb-6">Send a Message</h3>
               <form data-testid="contact-form" className="space-y-4" onSubmit={e => { e.preventDefault(); }}>
                 <input data-testid="contact-name" placeholder="Full Name"
-                  className="w-full bg-[#3A0A18] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3.5 text-sm outline-none focus:border-[#C4A265]/40 transition-colors" />
+                  className="w-full bg-[#2E0812] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3.5 text-sm outline-none focus:border-[#D4A853]/40 transition-colors" />
                 <input data-testid="contact-email" placeholder="Email Address" type="email"
-                  className="w-full bg-[#3A0A18] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3.5 text-sm outline-none focus:border-[#C4A265]/40 transition-colors" />
+                  className="w-full bg-[#2E0812] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3.5 text-sm outline-none focus:border-[#D4A853]/40 transition-colors" />
                 <textarea data-testid="contact-message" placeholder="Your message..." rows={5}
-                  className="w-full bg-[#3A0A18] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3.5 text-sm outline-none focus:border-[#C4A265]/40 transition-colors resize-none" />
+                  className="w-full bg-[#2E0812] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3.5 text-sm outline-none focus:border-[#D4A853]/40 transition-colors resize-none" />
                 <button data-testid="contact-submit" type="submit"
-                  className="w-full bg-[#C4A265] text-[#3A0A18] rounded-full py-4 text-sm font-medium tracking-wider btn-glow hover:bg-[#D4C5A8] transition-colors duration-300">
+                  className="w-full bg-[#D4A853] text-[#2E0812] rounded-full py-4 text-sm font-medium tracking-wider btn-glow hover:bg-[#EACF8F] transition-colors duration-300">
                   Send Message
                 </button>
               </form>

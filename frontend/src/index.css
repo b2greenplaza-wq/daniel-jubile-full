@@ -47,7 +47,7 @@ html {
 body {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  background-color: #6B1530;
+  background-color: #5B1B29;
   color: #E8DCD0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -71,7 +71,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #3A0A18;
+  background: #2E0812;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(212, 175, 55, 0.3);

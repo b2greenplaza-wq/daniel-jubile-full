@@ -53,13 +53,13 @@ export default function HomePage() {
   const renderStars = (count) => (
     <div className="flex gap-0.5">
       {[1,2,3,4,5].map(i => (
-        <Star key={i} size={14} className={i <= count ? "text-[#C4A265] fill-[#C4A265]" : "text-[#C4A265]/20"} />
+        <Star key={i} size={14} className={i <= count ? "text-[#D4A853] fill-[#D4A853]" : "text-[#D4A853]/20"} />
       ))}
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#6B1530]">
+    <div className="min-h-screen bg-[#5B1B29]">
       <Navbar />
 
       {/* Hero */}
@@ -71,7 +71,7 @@ export default function HomePage() {
         </div>
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
           <img src={LOGO_URL} alt="House of Daniel Jubile Paris" className="h-24 md:h-32 w-auto mx-auto mb-8 rounded-[16px] animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }} />
-          <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
+          <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
             Handcrafted Luxury Since 1998
           </p>
           <p className="text-[#E8DCD0]/60 text-base md:text-lg tracking-wide leading-relaxed mb-10 max-w-xl mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
@@ -79,11 +79,11 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.8s", animationFillMode: "forwards" }}>
             <Link to="/shop" data-testid="hero-shop-btn"
-              className="bg-[#C4A265] text-[#3A0A18] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#D4C5A8] transition-colors duration-300">
+              className="bg-[#D4A853] text-[#2E0812] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#EACF8F] transition-colors duration-300">
               Explore Collection <ArrowRight size={16} />
             </Link>
             <Link to="/contact" data-testid="hero-contact-btn"
-              className="border border-[#C4A265]/50 text-[#C4A265] rounded-full px-10 py-4 text-sm font-medium tracking-wider hover:bg-[#C4A265]/10 transition-colors duration-300">
+              className="border border-[#D4A853]/50 text-[#D4A853] rounded-full px-10 py-4 text-sm font-medium tracking-wider hover:bg-[#D4A853]/10 transition-colors duration-300">
               Book Consultation
             </Link>
           </div>
@@ -95,16 +95,16 @@ export default function HomePage() {
         <div className="container-luxury">
           <div className="flex items-center justify-between mb-10">
             <div>
-              <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-2">The Collection</p>
+              <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-2">The Collection</p>
               <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Our Pieces</h2>
             </div>
             <div className="flex gap-2">
               <button data-testid="scroll-left-btn" onClick={() => scrollProducts("left")}
-                className="w-10 h-10 rounded-full border border-[#C4A265]/30 flex items-center justify-center text-[#C4A265] hover:bg-[#C4A265]/10 transition-colors">
+                className="w-10 h-10 rounded-full border border-[#D4A853]/30 flex items-center justify-center text-[#D4A853] hover:bg-[#D4A853]/10 transition-colors">
                 <ChevronLeft size={18} />
               </button>
               <button data-testid="scroll-right-btn" onClick={() => scrollProducts("right")}
-                className="w-10 h-10 rounded-full border border-[#C4A265]/30 flex items-center justify-center text-[#C4A265] hover:bg-[#C4A265]/10 transition-colors">
+                className="w-10 h-10 rounded-full border border-[#D4A853]/30 flex items-center justify-center text-[#D4A853] hover:bg-[#D4A853]/10 transition-colors">
                 <ChevronRight size={18} />
               </button>
             </div>
@@ -120,17 +120,17 @@ export default function HomePage() {
         </div>
         <div className="container-luxury text-center mt-8">
           <Link to="/shop" data-testid="view-all-btn"
-            className="inline-flex items-center gap-2 border border-[#C4A265]/40 text-[#C4A265] rounded-full px-8 py-3.5 text-sm tracking-wider hover:bg-[#C4A265]/10 transition-colors duration-300">
+            className="inline-flex items-center gap-2 border border-[#D4A853]/40 text-[#D4A853] rounded-full px-8 py-3.5 text-sm tracking-wider hover:bg-[#D4A853]/10 transition-colors duration-300">
             View All Pieces <ArrowRight size={16} />
           </Link>
         </div>
       </section>
 
       {/* Categories */}
-      <section data-testid="categories-section" className="py-20 bg-[#571224]/40">
+      <section data-testid="categories-section" className="py-20 bg-[#4A0F1E]/40">
         <div className="container-luxury">
           <div className="text-center mb-14">
-            <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Collections</p>
+            <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-3">Collections</p>
             <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Shop by Category</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -139,9 +139,9 @@ export default function HomePage() {
                 className="group relative aspect-[3/4] rounded-[24px] overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.15}s`, animationFillMode: "forwards" }}>
                 <img src={cat.image} alt={`${cat.name} - Daniel Jubile luxury ${cat.name.toLowerCase()} collection`}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#3A0A18]/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E0812]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
-                  <h3 className="font-['Playfair_Display'] text-xl text-[#E8DCD0] group-hover:text-[#C4A265] transition-colors duration-300">{cat.name}</h3>
+                  <h3 className="font-['Playfair_Display'] text-xl text-[#E8DCD0] group-hover:text-[#D4A853] transition-colors duration-300">{cat.name}</h3>
                 </div>
               </Link>
             ))}
@@ -154,7 +154,7 @@ export default function HomePage() {
         <div className="container-luxury">
           <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-4">Our Story</p>
+              <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-4">Our Story</p>
               <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0] mb-6 leading-tight">
                 Born from Passion,<br />Crafted by Hand
               </h2>
@@ -165,11 +165,11 @@ export default function HomePage() {
                 <p>
                   I spent years mastering every aspect of the craft -- from the chemistry of alloys to the physics of casting. Today, my hands touch every step: the designing, the wax carving, the metal casting, and the final high-gloss polishing.
                 </p>
-                <p className="text-[#C4A265]/80 italic font-['Playfair_Display'] text-base">
+                <p className="text-[#D4A853]/80 italic font-['Playfair_Display'] text-base">
                   "When I carve a ring, I know it might end up on the finger of a bride, or mark a special anniversary. It becomes a beautiful part of your life."
                 </p>
               </div>
-              <Link to="/contact" className="inline-flex items-center gap-2 text-[#C4A265] text-sm tracking-wider mt-6 hover:gap-3 transition-all duration-300">
+              <Link to="/contact" className="inline-flex items-center gap-2 text-[#D4A853] text-sm tracking-wider mt-6 hover:gap-3 transition-all duration-300">
                 Learn More <ArrowRight size={14} />
               </Link>
             </div>
@@ -190,7 +190,7 @@ export default function HomePage() {
       </section>
 
       {/* Trust Features */}
-      <section className="py-16 bg-[#3A0A18]">
+      <section className="py-16 bg-[#2E0812]">
         <div className="container-luxury">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
@@ -199,9 +199,9 @@ export default function HomePage() {
               { icon: Truck, title: "Worldwide", desc: "Insured shipping to 180+ countries" },
               { icon: Star, title: "5-Star Rated", desc: "Trusted by collectors worldwide" },
             ].map((f, i) => (
-              <div key={f.title} className="flex flex-col items-center text-center p-5 rounded-[24px] border border-[#C4A265]/5 hover:border-[#C4A265]/15 transition-colors duration-500">
-                <div className="w-12 h-12 rounded-full bg-[#C4A265]/10 flex items-center justify-center mb-4">
-                  <f.icon size={20} className="text-[#C4A265]" />
+              <div key={f.title} className="flex flex-col items-center text-center p-5 rounded-[24px] border border-[#D4A853]/5 hover:border-[#D4A853]/15 transition-colors duration-500">
+                <div className="w-12 h-12 rounded-full bg-[#D4A853]/10 flex items-center justify-center mb-4">
+                  <f.icon size={20} className="text-[#D4A853]" />
                 </div>
                 <h3 className="font-['Playfair_Display'] text-base mb-1.5 text-[#E8DCD0]">{f.title}</h3>
                 <p className="text-[#E8DCD0]/35 text-xs leading-relaxed tracking-wide">{f.desc}</p>
@@ -215,14 +215,14 @@ export default function HomePage() {
       <section data-testid="reviews-section" className="py-24 md:py-32">
         <div className="container-luxury">
           <div className="text-center mb-14">
-            <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Testimonials</p>
+            <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-3">Testimonials</p>
             <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">What Our Clients Say</h2>
           </div>
           {reviews.length > 0 ? (
             <div className="grid md:grid-cols-3 gap-6">
               {reviews.slice(0, 6).map((r, i) => (
                 <div key={r.id} data-testid={`review-card-${r.id}`}
-                  className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[24px] p-7 animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}>
+                  className="bg-[#4A0F1E]/50 border border-[#D4A853]/10 rounded-[24px] p-7 animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}>
                   {renderStars(r.rating)}
                   {r.title && <h4 className="font-['Playfair_Display'] text-base text-[#E8DCD0] mt-3 mb-2">{r.title}</h4>}
                   <p className="text-[#E8DCD0]/50 text-sm leading-relaxed mb-4">{r.text}</p>
@@ -235,7 +235,7 @@ export default function HomePage() {
                       ))}
                     </div>
                   )}
-                  <p className="text-[#C4A265] text-xs tracking-wider font-medium">{r.customer_name}</p>
+                  <p className="text-[#D4A853] text-xs tracking-wider font-medium">{r.customer_name}</p>
                 </div>
               ))}
             </div>
@@ -246,13 +246,13 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-[#3A0A18]">
+      <section className="py-24 bg-[#2E0812]">
         <div className="container-luxury text-center">
           <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl text-[#E8DCD0] mb-6">Begin Your Story</h2>
           <p className="text-[#E8DCD0]/50 text-base max-w-xl mx-auto mb-10 tracking-wide leading-relaxed">
             Every masterpiece begins with a vision. Let us craft something extraordinary for you.
           </p>
-          <Link to="/contact" className="bg-[#C4A265] text-[#3A0A18] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#D4C5A8] transition-colors duration-300">
+          <Link to="/contact" className="bg-[#D4A853] text-[#2E0812] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#EACF8F] transition-colors duration-300">
             Contact Us <ArrowRight size={16} />
           </Link>
         </div>

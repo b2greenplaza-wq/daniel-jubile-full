@@ -33,23 +33,23 @@ export default function CheckoutSuccessPage() {
   }, [sessionId, attempts]);
 
   return (
-    <div className="min-h-screen bg-[#6B1530]">
+    <div className="min-h-screen bg-[#5B1B29]">
       <Navbar />
       <div className="pt-32 pb-24 container-luxury flex items-center justify-center min-h-[80vh]">
-        <div data-testid="checkout-result" className="text-center max-w-md mx-auto p-10 bg-[#3A0A18] border border-[#C4A265]/10 rounded-[32px]">
+        <div data-testid="checkout-result" className="text-center max-w-md mx-auto p-10 bg-[#2E0812] border border-[#D4A853]/10 rounded-[32px]">
           {status === "loading" && (
             <>
-              <Loader2 size={48} className="mx-auto text-[#C4A265] animate-spin mb-6" />
+              <Loader2 size={48} className="mx-auto text-[#D4A853] animate-spin mb-6" />
               <h1 className="font-['Playfair_Display'] text-2xl text-[#E8DCD0] mb-3">Processing Payment</h1>
               <p className="text-[#E8DCD0]/50 text-sm">Please wait while we confirm your payment...</p>
             </>
           )}
           {status === "success" && (
             <>
-              <CheckCircle2 size={48} className="mx-auto text-[#C4A265] mb-6" />
+              <CheckCircle2 size={48} className="mx-auto text-[#D4A853] mb-6" />
               <h1 className="font-['Playfair_Display'] text-2xl text-[#E8DCD0] mb-3">Thank You</h1>
               <p className="text-[#E8DCD0]/50 text-sm mb-8">Your order has been confirmed. A confirmation will be sent to your email.</p>
-              <Link to="/shop" className="bg-[#C4A265] text-[#3A0A18] rounded-full px-8 py-3.5 text-sm font-medium tracking-wider btn-glow inline-block">
+              <Link to="/shop" className="bg-[#D4A853] text-[#2E0812] rounded-full px-8 py-3.5 text-sm font-medium tracking-wider btn-glow inline-block">
                 Continue Shopping
               </Link>
             </>
@@ -59,17 +59,17 @@ export default function CheckoutSuccessPage() {
               <XCircle size={48} className="mx-auto text-red-400 mb-6" />
               <h1 className="font-['Playfair_Display'] text-2xl text-[#E8DCD0] mb-3">Payment {status === "expired" ? "Expired" : "Error"}</h1>
               <p className="text-[#E8DCD0]/50 text-sm mb-8">Something went wrong. Please try again or contact support.</p>
-              <Link to="/cart" className="bg-[#C4A265] text-[#3A0A18] rounded-full px-8 py-3.5 text-sm font-medium tracking-wider btn-glow inline-block">
+              <Link to="/cart" className="bg-[#D4A853] text-[#2E0812] rounded-full px-8 py-3.5 text-sm font-medium tracking-wider btn-glow inline-block">
                 Return to Cart
               </Link>
             </>
           )}
           {status === "pending" && (
             <>
-              <Loader2 size={48} className="mx-auto text-[#C4A265] mb-6" />
+              <Loader2 size={48} className="mx-auto text-[#D4A853] mb-6" />
               <h1 className="font-['Playfair_Display'] text-2xl text-[#E8DCD0] mb-3">Payment Processing</h1>
               <p className="text-[#E8DCD0]/50 text-sm mb-8">Your payment is being processed. Check your email for confirmation.</p>
-              <Link to="/shop" className="bg-[#C4A265] text-[#3A0A18] rounded-full px-8 py-3.5 text-sm font-medium tracking-wider btn-glow inline-block">
+              <Link to="/shop" className="bg-[#D4A853] text-[#2E0812] rounded-full px-8 py-3.5 text-sm font-medium tracking-wider btn-glow inline-block">
                 Continue Shopping
               </Link>
             </>

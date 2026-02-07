@@ -22,7 +22,7 @@ import AdminReviews from "@/pages/admin/AdminReviews";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="min-h-screen bg-[#6B1530] flex items-center justify-center"><div className="animate-pulse-gold w-12 h-12 rounded-full bg-[#C4A265]/20" /></div>;
+  if (loading) return <div className="min-h-screen bg-[#5B1B29] flex items-center justify-center"><div className="animate-pulse-gold w-12 h-12 rounded-full bg-[#D4A853]/20" /></div>;
   if (!user || user.role !== "admin") return <Navigate to="/admin/login" replace />;
   return children;
 };
@@ -37,7 +37,7 @@ function App() {
               position="top-right"
               toastOptions={{
                 style: {
-                  background: "#571224",
+                  background: "#4A0F1E",
                   color: "#E8DCD0",
                   border: "1px solid rgba(212,175,55,0.2)",
                   borderRadius: "20px",

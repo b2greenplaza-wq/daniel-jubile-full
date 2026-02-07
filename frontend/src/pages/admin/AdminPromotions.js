@@ -60,9 +60,9 @@ export default function AdminPromotions() {
     <AdminLayout>
       <div data-testid="admin-promotions" className="space-y-6">
         {/* Controls */}
-        <div className="bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] p-6">
+        <div className="bg-[#2E0812] border border-[#D4A853]/10 rounded-[24px] p-6">
           <div className="flex items-center gap-3 mb-4">
-            <Tag size={20} className="text-[#C4A265]" />
+            <Tag size={20} className="text-[#D4A853]" />
             <h3 className="font-['Playfair_Display'] text-lg text-[#E8DCD0]">Sale Manager</h3>
           </div>
           <p className="text-[#E8DCD0]/40 text-sm mb-6">Select products below and apply or remove discounts in bulk.</p>
@@ -71,10 +71,10 @@ export default function AdminPromotions() {
             <div className="flex items-center gap-2">
               <label className="text-xs text-[#E8DCD0]/50 uppercase tracking-wider">Discount %</label>
               <input data-testid="sale-percent-input" type="number" value={salePercent} onChange={e => setSalePercent(parseFloat(e.target.value) || 0)}
-                min="1" max="90" className="w-20 bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[16px] px-3 py-2 text-sm text-center outline-none focus:border-[#C4A265]/40" />
+                min="1" max="90" className="w-20 bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] rounded-[16px] px-3 py-2 text-sm text-center outline-none focus:border-[#D4A853]/40" />
             </div>
             <button data-testid="apply-sale-btn" onClick={applyDiscount}
-              className="bg-[#C4A265] text-[#3A0A18] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider hover:bg-[#D4C5A8] transition-colors">
+              className="bg-[#D4A853] text-[#2E0812] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider hover:bg-[#EACF8F] transition-colors">
               Apply {salePercent}% Off ({selected.length})
             </button>
             <button data-testid="remove-sale-btn" onClick={removeDiscount}
@@ -85,26 +85,26 @@ export default function AdminPromotions() {
         </div>
 
         {/* Products List */}
-        <div className="bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] overflow-hidden">
-          <div className="p-4 border-b border-[#C4A265]/10 flex items-center gap-3">
+        <div className="bg-[#2E0812] border border-[#D4A853]/10 rounded-[24px] overflow-hidden">
+          <div className="p-4 border-b border-[#D4A853]/10 flex items-center gap-3">
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={selected.length === products.length && products.length > 0} onChange={selectAll} className="sr-only" />
-              <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.length === products.length && products.length > 0 ? "bg-[#C4A265] border-[#C4A265]" : "border-[#C4A265]/30"}`}>
-                {selected.length === products.length && products.length > 0 && <Check size={12} className="text-[#3A0A18]" />}
+              <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.length === products.length && products.length > 0 ? "bg-[#D4A853] border-[#D4A853]" : "border-[#D4A853]/30"}`}>
+                {selected.length === products.length && products.length > 0 && <Check size={12} className="text-[#2E0812]" />}
               </div>
               <span className="text-xs text-[#E8DCD0]/40">Select All ({products.length})</span>
             </label>
           </div>
 
-          <div className="divide-y divide-[#C4A265]/5">
+          <div className="divide-y divide-[#D4A853]/5">
             {products.map(p => (
               <div key={p.id} data-testid={`promo-product-${p.id}`}
-                className={`flex items-center gap-4 px-4 py-3 cursor-pointer hover:bg-[#571224]/30 transition-colors ${selected.includes(p.id) ? "bg-[#571224]/20" : ""}`}
+                className={`flex items-center gap-4 px-4 py-3 cursor-pointer hover:bg-[#4A0F1E]/30 transition-colors ${selected.includes(p.id) ? "bg-[#4A0F1E]/20" : ""}`}
                 onClick={() => toggleSelect(p.id)}>
-                <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.includes(p.id) ? "bg-[#C4A265] border-[#C4A265]" : "border-[#C4A265]/20"}`}>
-                  {selected.includes(p.id) && <Check size={12} className="text-[#3A0A18]" />}
+                <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.includes(p.id) ? "bg-[#D4A853] border-[#D4A853]" : "border-[#D4A853]/20"}`}>
+                  {selected.includes(p.id) && <Check size={12} className="text-[#2E0812]" />}
                 </div>
-                <div className="w-10 h-10 rounded-[12px] overflow-hidden bg-[#6B1530] flex-shrink-0">
+                <div className="w-10 h-10 rounded-[12px] overflow-hidden bg-[#5B1B29] flex-shrink-0">
                   <img src={p.images?.[0]?.url || ""} alt={p.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -112,7 +112,7 @@ export default function AdminPromotions() {
                   <p className="text-xs text-[#E8DCD0]/30 capitalize">{p.category}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm text-[#C4A265]">${p.base_price?.toFixed(2)}</p>
+                  <p className="text-sm text-[#D4A853]">${p.base_price?.toFixed(2)}</p>
                   {p.sale_active && (
                     <p className="text-[10px] text-green-400">{p.sale_percent}% OFF</p>
                   )}

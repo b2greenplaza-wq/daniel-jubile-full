@@ -34,14 +34,14 @@ const AdminLayout = ({ children }) => {
   const handleLogout = () => { logout(); navigate("/admin/login"); };
 
   return (
-    <div className="min-h-screen bg-[#6B1530] flex">
+    <div className="min-h-screen bg-[#5B1B29] flex">
       {/* Sidebar */}
       <aside className={`admin-sidebar fixed lg:sticky top-0 left-0 h-screen w-64 z-50 flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
-        <div className="p-6 border-b border-[#C4A265]/10">
+        <div className="p-6 border-b border-[#D4A853]/10">
           <Link to="/" className="block">
             <img src="https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/jjic12zi_Daniel%20Jubile%20logo%20new.jpg" alt="Daniel Jubile" className="h-10 w-auto rounded-[8px]" />
           </Link>
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#C4A265]/50 mt-2">Admin Panel</p>
+          <p className="text-[10px] tracking-[0.2em] uppercase text-[#D4A853]/50 mt-2">Admin Panel</p>
         </div>
         <nav className="flex-1 p-4 space-y-1.5">
           {links.map(l => (
@@ -50,11 +50,11 @@ const AdminLayout = ({ children }) => {
               className={`admin-sidebar-link flex items-center gap-3 text-sm ${location.pathname === l.to ? "active" : ""}`}>
               <l.icon size={18} />
               <span className="flex-1">{l.label}</span>
-              {l.badge > 0 && <span className="bg-[#C4A265] text-[#3A0A18] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{l.badge}</span>}
+              {l.badge > 0 && <span className="bg-[#D4A853] text-[#2E0812] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{l.badge}</span>}
             </Link>
           ))}
         </nav>
-        <div className="p-4 border-t border-[#C4A265]/10">
+        <div className="p-4 border-t border-[#D4A853]/10">
           <p className="text-[#E8DCD0]/40 text-xs truncate mb-3">{user?.email}</p>
           <button data-testid="admin-logout-btn" onClick={handleLogout}
             className="flex items-center gap-2 text-[#E8DCD0]/40 hover:text-red-400 text-sm transition-colors w-full">
@@ -69,7 +69,7 @@ const AdminLayout = ({ children }) => {
       {/* Main */}
       <main className="flex-1 min-h-screen">
         <header className="sticky top-0 z-30 glass-burgundy px-6 py-4 flex items-center gap-4">
-          <button data-testid="admin-sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden text-[#E8DCD0]/60 hover:text-[#C4A265]">
+          <button data-testid="admin-sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden text-[#E8DCD0]/60 hover:text-[#D4A853]">
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <h2 className="font-['Playfair_Display'] text-lg text-[#E8DCD0]">
@@ -92,11 +92,11 @@ export default function AdminDashboard() {
   }, [token]);
 
   const cards = [
-    { label: "Total Products", value: stats.products || 0, color: "text-[#C4A265]" },
+    { label: "Total Products", value: stats.products || 0, color: "text-[#D4A853]" },
     { label: "Orders", value: stats.orders || 0, color: "text-[#E8DCD0]" },
-    { label: "Revenue", value: `$${(stats.revenue || 0).toLocaleString()}`, color: "text-[#C4A265]" },
+    { label: "Revenue", value: `$${(stats.revenue || 0).toLocaleString()}`, color: "text-[#D4A853]" },
     { label: "Active Chats", value: stats.active_chats || 0, color: "text-[#E8DCD0]" },
-    { label: "Items on Sale", value: stats.on_sale || 0, color: "text-[#C4A265]" },
+    { label: "Items on Sale", value: stats.on_sale || 0, color: "text-[#D4A853]" },
     { label: "Reviews", value: stats.reviews || 0, color: "text-[#E8DCD0]" },
   ];
 
@@ -106,7 +106,7 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {cards.map(c => (
             <div key={c.label} data-testid={`stat-${c.label.toLowerCase().replace(/\s/g, "-")}`}
-              className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[20px] p-5 text-center">
+              className="bg-[#4A0F1E]/50 border border-[#D4A853]/10 rounded-[20px] p-5 text-center">
               <p className="text-[#E8DCD0]/40 text-xs tracking-[0.1em] uppercase mb-2">{c.label}</p>
               <p className={`font-['Playfair_Display'] text-2xl ${c.color}`}>{c.value}</p>
             </div>
@@ -114,13 +114,13 @@ export default function AdminDashboard() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <Link to="/admin/products" className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[24px] p-6 hover:border-[#C4A265]/30 transition-colors">
-            <Package size={24} className="text-[#C4A265] mb-3" />
+          <Link to="/admin/products" className="bg-[#4A0F1E]/50 border border-[#D4A853]/10 rounded-[24px] p-6 hover:border-[#D4A853]/30 transition-colors">
+            <Package size={24} className="text-[#D4A853] mb-3" />
             <h3 className="font-['Playfair_Display'] text-lg text-[#E8DCD0] mb-1">Manage Products</h3>
             <p className="text-[#E8DCD0]/40 text-sm">Add, edit, or remove items from your inventory</p>
           </Link>
-          <Link to="/admin/promotions" className="bg-[#571224]/50 border border-[#C4A265]/10 rounded-[24px] p-6 hover:border-[#C4A265]/30 transition-colors">
-            <Tag size={24} className="text-[#C4A265] mb-3" />
+          <Link to="/admin/promotions" className="bg-[#4A0F1E]/50 border border-[#D4A853]/10 rounded-[24px] p-6 hover:border-[#D4A853]/30 transition-colors">
+            <Tag size={24} className="text-[#D4A853] mb-3" />
             <h3 className="font-['Playfair_Display'] text-lg text-[#E8DCD0] mb-1">Sale Manager</h3>
             <p className="text-[#E8DCD0]/40 text-sm">Toggle sales and set discounts on multiple items</p>
           </Link>

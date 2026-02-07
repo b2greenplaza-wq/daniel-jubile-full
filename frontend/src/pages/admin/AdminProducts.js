@@ -108,18 +108,18 @@ export default function AdminProducts() {
       <div data-testid="admin-products" className="space-y-6">
         <div className="flex flex-wrap items-center gap-3">
           <button data-testid="add-product-btn" onClick={() => { resetForm(); setShowForm(true); }}
-            className="bg-[#C4A265] text-[#3A0A18] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider flex items-center gap-2 hover:bg-[#D4C5A8] transition-colors">
+            className="bg-[#D4A853] text-[#2E0812] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider flex items-center gap-2 hover:bg-[#EACF8F] transition-colors">
             <Plus size={16} /> New Product
           </button>
           {selected.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[#C4A265] text-xs">{selected.length} selected</span>
+              <span className="text-[#D4A853] text-xs">{selected.length} selected</span>
               <button onClick={() => setBulkEditMode(true)}
-                className="bg-[#C4A265] text-[#3A0A18] rounded-full px-4 py-2 text-xs font-medium hover:bg-[#D4C5A8] transition-colors">
+                className="bg-[#D4A853] text-[#2E0812] rounded-full px-4 py-2 text-xs font-medium hover:bg-[#EACF8F] transition-colors">
                 Bulk Edit
               </button>
               <button onClick={() => handleBulkUpdate({ featured: true })}
-                className="border border-[#C4A265]/30 text-[#C4A265] rounded-full px-4 py-2 text-xs hover:bg-[#C4A265]/10 transition-colors">
+                className="border border-[#D4A853]/30 text-[#D4A853] rounded-full px-4 py-2 text-xs hover:bg-[#D4A853]/10 transition-colors">
                 Set Featured
               </button>
               <button onClick={() => handleBulkUpdate({ stock: 0 })}
@@ -132,27 +132,27 @@ export default function AdminProducts() {
 
         {/* Bulk Edit Panel */}
         {bulkEditMode && selected.length > 0 && (
-          <div data-testid="bulk-edit-panel" className="bg-[#3A0A18] border border-[#C4A265]/15 rounded-[24px] p-6">
+          <div data-testid="bulk-edit-panel" className="bg-[#2E0812] border border-[#D4A853]/15 rounded-[24px] p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-['Playfair_Display'] text-base text-[#E8DCD0]">Bulk Edit {selected.length} Products</h3>
-              <button onClick={() => setBulkEditMode(false)} className="text-[#E8DCD0]/30 hover:text-[#C4A265]"><X size={16} /></button>
+              <button onClick={() => setBulkEditMode(false)} className="text-[#E8DCD0]/30 hover:text-[#D4A853]"><X size={16} /></button>
             </div>
             <p className="text-[#E8DCD0]/40 text-xs mb-4">Leave fields empty to skip. Only filled fields will be updated.</p>
             <div className="grid md:grid-cols-3 gap-4 mb-4">
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-[#E8DCD0]/40 mb-1 block">New Price (USD)</label>
                 <input data-testid="bulk-price-input" type="number" step="0.01" value={bulkPrice} onChange={e => setBulkPrice(e.target.value)}
-                  placeholder="Leave empty to skip" className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/20 rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#C4A265]/40" />
+                  placeholder="Leave empty to skip" className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/20 rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#D4A853]/40" />
               </div>
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-[#E8DCD0]/40 mb-1 block">New Stock</label>
                 <input data-testid="bulk-stock-input" type="number" value={bulkStock} onChange={e => setBulkStock(e.target.value)}
-                  placeholder="Leave empty to skip" className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/20 rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#C4A265]/40" />
+                  placeholder="Leave empty to skip" className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/20 rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#D4A853]/40" />
               </div>
               <div>
                 <label className="text-[10px] uppercase tracking-wider text-[#E8DCD0]/40 mb-1 block">Category</label>
                 <select value={bulkCategory} onChange={e => setBulkCategory(e.target.value)}
-                  className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#C4A265]/40">
+                  className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#D4A853]/40">
                   <option value="">-- Skip --</option>
                   <option value="rings">Rings</option><option value="necklaces">Necklaces</option>
                   <option value="earrings">Earrings</option><option value="bracelets">Bracelets</option>
@@ -167,7 +167,7 @@ export default function AdminProducts() {
               if (Object.keys(updates).length === 0) { toast.error("Fill at least one field"); return; }
               handleBulkUpdate(updates);
               setBulkEditMode(false); setBulkPrice(""); setBulkStock(""); setBulkCategory("");
-            }} className="bg-[#C4A265] text-[#3A0A18] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider hover:bg-[#D4C5A8] transition-colors">
+            }} className="bg-[#D4A853] text-[#2E0812] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider hover:bg-[#EACF8F] transition-colors">
               Apply to {selected.length} Products
             </button>
           </div>
@@ -175,35 +175,35 @@ export default function AdminProducts() {
 
         {/* Product Form */}
         {showForm && (
-          <div data-testid="product-form" className="bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] p-6 space-y-4">
+          <div data-testid="product-form" className="bg-[#2E0812] border border-[#D4A853]/10 rounded-[24px] p-6 space-y-4">
             <div className="flex justify-between items-center mb-2">
               <h3 className="font-['Playfair_Display'] text-lg text-[#E8DCD0]">{editingId ? "Edit" : "New"} Product</h3>
-              <button onClick={resetForm} className="text-[#E8DCD0]/30 hover:text-[#C4A265]"><X size={18} /></button>
+              <button onClick={resetForm} className="text-[#E8DCD0]/30 hover:text-[#D4A853]"><X size={18} /></button>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <input data-testid="product-name-input" value={form.name} onChange={e => setForm(p => ({...p, name: e.target.value}))}
-                placeholder="Product Name" className="bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40" />
+                placeholder="Product Name" className="bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#D4A853]/40" />
               <select data-testid="product-category-select" value={form.category} onChange={e => setForm(p => ({...p, category: e.target.value}))}
-                className="bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40">
+                className="bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#D4A853]/40">
                 <option value="rings">Rings</option><option value="necklaces">Necklaces</option>
                 <option value="earrings">Earrings</option><option value="bracelets">Bracelets</option>
               </select>
               <input data-testid="product-price-input" type="number" step="0.01" value={form.base_price} onChange={e => setForm(p => ({...p, base_price: parseFloat(e.target.value) || 0}))}
-                placeholder="Base Price (USD)" className="bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40" />
+                placeholder="Base Price (USD)" className="bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#D4A853]/40" />
               <input data-testid="product-stock-input" type="number" value={form.stock} onChange={e => setForm(p => ({...p, stock: parseInt(e.target.value) || 0}))}
-                placeholder="Stock" className="bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40" />
+                placeholder="Stock" className="bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#D4A853]/40" />
             </div>
             <textarea data-testid="product-desc-input" value={form.description} onChange={e => setForm(p => ({...p, description: e.target.value}))}
-              placeholder="Description" rows={3} className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40 resize-none" />
+              placeholder="Description" rows={3} className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#D4A853]/40 resize-none" />
             <input data-testid="product-alt-input" value={form.alt_text} onChange={e => setForm(p => ({...p, alt_text: e.target.value}))}
-              placeholder="Image Alt Text (SEO)" className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40" />
+              placeholder="Image Alt Text (SEO)" className="w-full bg-[#5B1B29] border border-[#D4A853]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-[20px] px-5 py-3 text-sm outline-none focus:border-[#D4A853]/40" />
 
             {/* Images */}
             <div>
               <p className="text-xs text-[#E8DCD0]/40 mb-2">Images</p>
               <div className="flex flex-wrap gap-3 mb-3">
                 {form.images.map((img, i) => (
-                  <div key={i} className="relative w-20 h-20 rounded-[16px] overflow-hidden border border-[#C4A265]/20">
+                  <div key={i} className="relative w-20 h-20 rounded-[16px] overflow-hidden border border-[#D4A853]/20">
                     <img src={img.url} alt={img.alt || ""} className="w-full h-full object-cover" />
                     <button onClick={() => setForm(p => ({...p, images: p.images.filter((_,idx) => idx !== i)}))}
                       className="absolute top-1 right-1 bg-red-500/80 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">
@@ -211,8 +211,8 @@ export default function AdminProducts() {
                     </button>
                   </div>
                 ))}
-                <label className="w-20 h-20 rounded-[16px] border border-dashed border-[#C4A265]/30 flex items-center justify-center cursor-pointer hover:border-[#C4A265]/50 transition-colors">
-                  <Upload size={18} className="text-[#C4A265]/50" />
+                <label className="w-20 h-20 rounded-[16px] border border-dashed border-[#D4A853]/30 flex items-center justify-center cursor-pointer hover:border-[#D4A853]/50 transition-colors">
+                  <Upload size={18} className="text-[#D4A853]/50" />
                   <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
                 </label>
               </div>
@@ -221,27 +221,27 @@ export default function AdminProducts() {
             <div className="flex items-center gap-3">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={form.featured} onChange={e => setForm(p => ({...p, featured: e.target.checked}))} className="sr-only" />
-                <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${form.featured ? "bg-[#C4A265] border-[#C4A265]" : "border-[#C4A265]/30"}`}>
-                  {form.featured && <Check size={12} className="text-[#3A0A18]" />}
+                <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${form.featured ? "bg-[#D4A853] border-[#D4A853]" : "border-[#D4A853]/30"}`}>
+                  {form.featured && <Check size={12} className="text-[#2E0812]" />}
                 </div>
                 <span className="text-sm text-[#E8DCD0]/60">Featured</span>
               </label>
             </div>
 
             <button data-testid="save-product-btn" onClick={handleSave}
-              className="bg-[#C4A265] text-[#3A0A18] rounded-full px-8 py-3 text-sm font-medium tracking-wider hover:bg-[#D4C5A8] transition-colors">
+              className="bg-[#D4A853] text-[#2E0812] rounded-full px-8 py-3 text-sm font-medium tracking-wider hover:bg-[#EACF8F] transition-colors">
               {editingId ? "Update" : "Create"} Product
             </button>
           </div>
         )}
 
         {/* Products Table */}
-        <div className="bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] overflow-hidden">
-          <div className="p-4 border-b border-[#C4A265]/10 flex items-center gap-3">
+        <div className="bg-[#2E0812] border border-[#D4A853]/10 rounded-[24px] overflow-hidden">
+          <div className="p-4 border-b border-[#D4A853]/10 flex items-center gap-3">
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={selected.length === products.length && products.length > 0} onChange={selectAll} className="sr-only" />
-              <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.length === products.length && products.length > 0 ? "bg-[#C4A265] border-[#C4A265]" : "border-[#C4A265]/30"}`}>
-                {selected.length === products.length && products.length > 0 && <Check size={12} className="text-[#3A0A18]" />}
+              <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.length === products.length && products.length > 0 ? "bg-[#D4A853] border-[#D4A853]" : "border-[#D4A853]/30"}`}>
+                {selected.length === products.length && products.length > 0 && <Check size={12} className="text-[#2E0812]" />}
               </div>
               <span className="text-xs text-[#E8DCD0]/40">Select All</span>
             </label>
@@ -250,7 +250,7 @@ export default function AdminProducts() {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-[#C4A265]/10">
+                <tr className="border-b border-[#D4A853]/10">
                   <th className="px-4 py-3 text-left text-xs text-[#E8DCD0]/30 uppercase tracking-wider w-10"></th>
                   <th className="px-4 py-3 text-left text-xs text-[#E8DCD0]/30 uppercase tracking-wider">Product</th>
                   <th className="px-4 py-3 text-left text-xs text-[#E8DCD0]/30 uppercase tracking-wider">Category</th>
@@ -262,25 +262,25 @@ export default function AdminProducts() {
               </thead>
               <tbody>
                 {products.map(p => (
-                  <tr key={p.id} data-testid={`product-row-${p.id}`} className="border-b border-[#C4A265]/5 hover:bg-[#571224]/30 transition-colors">
+                  <tr key={p.id} data-testid={`product-row-${p.id}`} className="border-b border-[#D4A853]/5 hover:bg-[#4A0F1E]/30 transition-colors">
                     <td className="px-4 py-3">
                       <label className="cursor-pointer">
                         <input type="checkbox" checked={selected.includes(p.id)} onChange={() => toggleSelect(p.id)} className="sr-only" />
-                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.includes(p.id) ? "bg-[#C4A265] border-[#C4A265]" : "border-[#C4A265]/20"}`}>
-                          {selected.includes(p.id) && <Check size={12} className="text-[#3A0A18]" />}
+                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selected.includes(p.id) ? "bg-[#D4A853] border-[#D4A853]" : "border-[#D4A853]/20"}`}>
+                          {selected.includes(p.id) && <Check size={12} className="text-[#2E0812]" />}
                         </div>
                       </label>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-[12px] overflow-hidden bg-[#6B1530] flex-shrink-0">
+                        <div className="w-10 h-10 rounded-[12px] overflow-hidden bg-[#5B1B29] flex-shrink-0">
                           <img src={p.images?.[0]?.url || ""} alt={p.name} className="w-full h-full object-cover" />
                         </div>
                         <span className="text-sm text-[#E8DCD0] truncate max-w-[200px]">{p.name}</span>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-sm text-[#E8DCD0]/50 capitalize">{p.category}</td>
-                    <td className="px-4 py-3 text-sm text-[#C4A265]">${p.base_price?.toFixed(2)}</td>
+                    <td className="px-4 py-3 text-sm text-[#D4A853]">${p.base_price?.toFixed(2)}</td>
                     <td className="px-4 py-3 text-sm text-[#E8DCD0]/50">{p.stock}</td>
                     <td className="px-4 py-3">
                       {p.sale_active ? <span className="sale-badge text-[10px]">{p.sale_percent}% OFF</span> : <span className="text-[#E8DCD0]/20 text-xs">-</span>}
@@ -288,7 +288,7 @@ export default function AdminProducts() {
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
                         <button data-testid={`edit-product-${p.id}`} onClick={() => handleEdit(p)}
-                          className="text-[#E8DCD0]/30 hover:text-[#C4A265] transition-colors"><Pencil size={14} /></button>
+                          className="text-[#E8DCD0]/30 hover:text-[#D4A853] transition-colors"><Pencil size={14} /></button>
                         <button data-testid={`delete-product-${p.id}`} onClick={() => handleDelete(p.id)}
                           className="text-[#E8DCD0]/30 hover:text-red-400 transition-colors"><Trash2 size={14} /></button>
                       </div>

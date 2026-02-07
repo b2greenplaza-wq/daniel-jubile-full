@@ -6,7 +6,7 @@ const LOGO_URL = "https://customer-assets.emergentagent.com/job_burgundy-brillia
 
 export const Footer = () => {
   return (
-    <footer data-testid="main-footer" className="bg-[#3A0A18] border-t border-[#C4A265]/10 pt-20 pb-8">
+    <footer data-testid="main-footer" className="bg-[#2E0812] border-t border-[#D4A853]/10 pt-20 pb-8">
       <div className="container-luxury">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
           <div className="text-center md:text-left">
@@ -17,11 +17,11 @@ export const Footer = () => {
           </div>
 
           <div className="text-center">
-            <h4 className="text-sm tracking-[0.2em] uppercase text-[#C4A265] mb-6">Explore</h4>
+            <h4 className="text-sm tracking-[0.2em] uppercase text-[#D4A853] mb-6">Explore</h4>
             <div className="flex flex-col gap-3">
               {[{to: "/shop", label: "Shop All"}, {to: "/shop/rings", label: "Rings"}, {to: "/shop/necklaces", label: "Necklaces"}, {to: "/shop/earrings", label: "Earrings"}, {to: "/shop/bracelets", label: "Bracelets"}].map(l => (
                 <Link key={l.to} to={l.to} data-testid={`footer-link-${l.label.toLowerCase().replace(" ", "-")}`}
-                  className="text-[#E8DCD0]/50 hover:text-[#C4A265] text-sm tracking-wide transition-colors duration-300">
+                  className="text-[#E8DCD0]/50 hover:text-[#D4A853] text-sm tracking-wide transition-colors duration-300">
                   {l.label}
                 </Link>
               ))}
@@ -29,21 +29,21 @@ export const Footer = () => {
           </div>
 
           <div className="text-center md:text-right">
-            <h4 className="text-sm tracking-[0.2em] uppercase text-[#C4A265] mb-6">Contact</h4>
+            <h4 className="text-sm tracking-[0.2em] uppercase text-[#D4A853] mb-6">Contact</h4>
             <div className="flex flex-col gap-4">
               <a href="mailto:Inquiries@danieljubile.com" data-testid="footer-email"
-                className="flex items-center justify-center md:justify-end gap-2 text-[#E8DCD0]/50 hover:text-[#C4A265] text-sm transition-colors duration-300">
+                className="flex items-center justify-center md:justify-end gap-2 text-[#E8DCD0]/50 hover:text-[#D4A853] text-sm transition-colors duration-300">
                 <Mail size={16} /> Inquiries@danieljubile.com
               </a>
               <a href="tel:+447717003107" data-testid="footer-phone"
-                className="flex items-center justify-center md:justify-end gap-2 text-[#E8DCD0]/50 hover:text-[#C4A265] text-sm transition-colors duration-300">
+                className="flex items-center justify-center md:justify-end gap-2 text-[#E8DCD0]/50 hover:text-[#D4A853] text-sm transition-colors duration-300">
                 <Phone size={16} /> +44 7717 003107
               </a>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#C4A265]/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="border-t border-[#D4A853]/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[#E8DCD0]/30 text-xs tracking-wider">
             &copy; {new Date().getFullYear()} House of Daniel Jubile. Est. 1998. All rights reserved.
           </p>

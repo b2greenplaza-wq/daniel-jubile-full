@@ -35,23 +35,23 @@ export const Navbar = () => {
         <div className="hidden md:flex items-center gap-10">
           {navLinks.map(l => (
             <Link key={l.to} to={l.to} data-testid={`nav-link-${l.label.toLowerCase()}`}
-              className={`text-sm tracking-[0.15em] uppercase font-light transition-colors duration-300 ${location.pathname === l.to ? "text-[#C4A265]" : "text-[#E8DCD0]/70 hover:text-[#C4A265]"}`}>
+              className={`text-sm tracking-[0.15em] uppercase font-light transition-colors duration-300 ${location.pathname === l.to ? "text-[#D4A853]" : "text-[#E8DCD0]/70 hover:text-[#D4A853]"}`}>
               {l.label}
             </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-4">
-          <Link to="/cart" data-testid="nav-cart-btn" className="relative text-[#E8DCD0]/70 hover:text-[#C4A265] transition-colors duration-300">
+          <Link to="/cart" data-testid="nav-cart-btn" className="relative text-[#E8DCD0]/70 hover:text-[#D4A853] transition-colors duration-300">
             <ShoppingBag size={22} />
             {itemCount > 0 && (
-              <span data-testid="cart-badge" className="absolute -top-2 -right-2 bg-[#C4A265] text-[#3A0A18] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              <span data-testid="cart-badge" className="absolute -top-2 -right-2 bg-[#D4A853] text-[#2E0812] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {itemCount}
               </span>
             )}
           </Link>
 
-          <button data-testid="mobile-menu-btn" onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden text-[#E8DCD0]/70 hover:text-[#C4A265] transition-colors">
+          <button data-testid="mobile-menu-btn" onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden text-[#E8DCD0]/70 hover:text-[#D4A853] transition-colors">
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -61,7 +61,7 @@ export const Navbar = () => {
         <div data-testid="mobile-menu" className="md:hidden glass-burgundy mt-2 mx-4 rounded-[24px] p-6 animate-fade-in">
           {navLinks.map(l => (
             <Link key={l.to} to={l.to}
-              className={`block py-3 text-center text-sm tracking-[0.15em] uppercase ${location.pathname === l.to ? "text-[#C4A265]" : "text-[#E8DCD0]/70"}`}>
+              className={`block py-3 text-center text-sm tracking-[0.15em] uppercase ${location.pathname === l.to ? "text-[#D4A853]" : "text-[#E8DCD0]/70"}`}>
               {l.label}
             </Link>
           ))}

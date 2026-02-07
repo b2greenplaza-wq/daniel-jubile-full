@@ -10,7 +10,7 @@ export const ProductCard = ({ product }) => {
 
   return (
     <Link to={`/product/${product.id}`} data-testid={`product-card-${product.id}`}
-      className="group relative flex flex-col items-center text-center gap-4 p-5 bg-[#571224]/50 hover:bg-[#571224] border border-[#C4A265]/10 hover:border-[#C4A265]/30 rounded-[24px] product-card-hover cursor-pointer">
+      className="group relative flex flex-col items-center text-center gap-4 p-5 bg-[#4A0F1E]/50 hover:bg-[#4A0F1E] border border-[#D4A853]/10 hover:border-[#D4A853]/30 rounded-[24px] product-card-hover cursor-pointer">
       
       {hasDiscount && (
         <div data-testid={`sale-badge-${product.id}`} className="absolute top-4 right-4 z-10 sale-badge">
@@ -18,7 +18,7 @@ export const ProductCard = ({ product }) => {
         </div>
       )}
 
-      <div className="w-full aspect-square rounded-[20px] overflow-hidden bg-[#3A0A18]">
+      <div className="w-full aspect-square rounded-[20px] overflow-hidden bg-[#2E0812]">
         <img
           src={image?.url || "https://placehold.co/400x400/5D0E28/D4AF37?text=DJ"}
           alt={image?.alt || product.alt_text || product.name}
@@ -28,8 +28,8 @@ export const ProductCard = ({ product }) => {
       </div>
 
       <div className="flex flex-col items-center gap-2 w-full px-2">
-        <span className="text-[10px] tracking-[0.2em] uppercase text-[#C4A265]/60">{product.category}</span>
-        <h3 className="font-['Playfair_Display'] text-lg text-[#E8DCD0] group-hover:text-[#C4A265] transition-colors duration-300 line-clamp-1">
+        <span className="text-[10px] tracking-[0.2em] uppercase text-[#D4A853]/60">{product.category}</span>
+        <h3 className="font-['Playfair_Display'] text-lg text-[#E8DCD0] group-hover:text-[#D4A853] transition-colors duration-300 line-clamp-1">
           {product.name}
         </h3>
         <div className="flex items-center gap-3">
@@ -38,14 +38,14 @@ export const ProductCard = ({ product }) => {
               {formatPrice(product.base_price)}
             </span>
           )}
-          <span data-testid={`product-price-${product.id}`} className={`text-base font-medium ${hasDiscount ? "text-[#C4A265]" : "text-[#E8DCD0]/80"}`}>
+          <span data-testid={`product-price-${product.id}`} className={`text-base font-medium ${hasDiscount ? "text-[#D4A853]" : "text-[#E8DCD0]/80"}`}>
             {formatPrice(salePrice)}
           </span>
         </div>
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
-        <div className="bg-[#C4A265] text-[#3A0A18] text-center py-3 rounded-full text-sm font-medium tracking-wider">
+        <div className="bg-[#D4A853] text-[#2E0812] text-center py-3 rounded-full text-sm font-medium tracking-wider">
           View Details
         </div>
       </div>
