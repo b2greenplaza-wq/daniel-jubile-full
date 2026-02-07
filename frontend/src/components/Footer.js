@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/jjic12zi_Daniel%20Jubile%20logo%20new.jpg";
 
 export const Footer = () => {
   return (
@@ -8,11 +10,9 @@ export const Footer = () => {
       <div className="container-luxury">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
           <div className="text-center md:text-left">
-            <h3 className="font-['Playfair_Display'] text-2xl mb-4 text-[#E8DCD0]">
-              Daniel <span className="text-[#C4A265]">Jubile</span>
-            </h3>
-            <p className="text-[#E8DCD0]/50 text-sm leading-relaxed tracking-wide max-w-xs">
-              Crafting timeless luxury jewelry for the world's most discerning collectors. Each piece tells a story of exceptional craftsmanship.
+            <img src={LOGO_URL} alt="House of Daniel Jubile Paris" className="h-16 w-auto object-contain rounded-[12px] mb-4 mx-auto md:mx-0" />
+            <p className="text-[#E8DCD0]/50 text-sm leading-relaxed tracking-wide max-w-xs mx-auto md:mx-0">
+              Handcrafted luxury jewelry since 1998. Every piece tells a story of exceptional craftsmanship and enduring passion.
             </p>
           </div>
 
@@ -45,12 +45,12 @@ export const Footer = () => {
 
         <div className="border-t border-[#C4A265]/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[#E8DCD0]/30 text-xs tracking-wider">
-            &copy; {new Date().getFullYear()} Daniel Jubile. All rights reserved.
+            &copy; {new Date().getFullYear()} House of Daniel Jubile. Est. 1998. All rights reserved.
           </p>
           <div className="flex gap-6">
             <span className="text-[#E8DCD0]/30 text-xs tracking-wider">Worldwide Shipping</span>
             <span className="text-[#E8DCD0]/30 text-xs tracking-wider">Secure Payments</span>
-            <span className="text-[#E8DCD0]/30 text-xs tracking-wider">Certified Authentic</span>
+            <span className="text-[#E8DCD0]/30 text-xs tracking-wider">Handcrafted</span>
           </div>
         </div>
       </div>
