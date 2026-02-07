@@ -81,14 +81,26 @@ export default function ProductDetailPage() {
     setAdding(false);
   };
 
+  const handleReviewImageUpload = (e) => {
+    const files = Array.from(e.target.files || []);
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setReviewImages(prev => [...prev, reader.result]);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     if (!reviewForm.customer_name.trim() || !reviewForm.text.trim()) return;
     setSubmittingReview(true);
     try {
-      const res = await axios.post(`${API}/reviews`, { ...reviewForm, product_id: id });
+      const res = await axios.post(`${API}/reviews`, { ...reviewForm, product_id: id, images: reviewImages });
       setReviews(prev => [res.data, ...prev]);
       setReviewForm({ customer_name: "", rating: 5, title: "", text: "" });
+      setReviewImages([]);
       toast.success("Review submitted!");
     } catch { toast.error("Failed to submit review"); }
     setSubmittingReview(false);
