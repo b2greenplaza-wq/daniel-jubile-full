@@ -534,22 +534,28 @@ class DanielJubileAPITester:
                 if success:
                     self.log(f"✅ Bulk product update successful", "SUCCESS")
                 
-                # Delete the test product
+                # Test bulk update before deletion
+                success, bulk_response = self.run_test(
+                    "Bulk Update Products",
+                    "PUT",
+                    "/admin/products/bulk-update",
+                    200,
+                    data={
+                        "product_ids": [product_id],
+                        "updates": {"stock": 10, "featured": True}
+                    }
+                )
+                
+                if success:
+                    self.log(f"✅ Bulk product update successful", "SUCCESS")
+                
+                # Delete the test product after bulk update
                 success, delete_response = self.run_test(
                     "Delete Product",
                     "DELETE",
                     f"/admin/products/{product_id}",
                     200
                 )
-                
-                if success:
-                    self.log(f"✅ Product deleted successfully", "SUCCESS")
-                else:
-                    self.log(f"❌ Failed to delete test product", "FAIL")
-            else:
-                self.log(f"❌ Failed to update product", "FAIL")
-        else:
-            self.log(f"❌ Failed to create test product", "FAIL")
 
     def run_all_tests(self):
         """Run all API tests"""
