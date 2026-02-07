@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ShoppingBag, Menu, X, Search, Globe } from "lucide-react";
+import { ShoppingBag, Menu, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { useCurrency } from "@/context/CurrencyContext";
+
+const LOGO_URL = "https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/jjic12zi_Daniel%20Jubile%20logo%20new.jpg";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [currencyOpen, setCurrencyOpen] = useState(false);
   const { itemCount } = useCart();
-  const { currency, setCurrency, availableCurrencies } = useCurrency();
   const location = useLocation();
 
   useEffect(() => {
@@ -27,12 +26,10 @@ export const Navbar = () => {
   ];
 
   return (
-    <nav data-testid="main-navbar" className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "glass-burgundy py-3" : "bg-transparent py-5"}`}>
+    <nav data-testid="main-navbar" className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "glass-burgundy py-2" : "bg-transparent py-3"}`}>
       <div className="container-luxury flex items-center justify-between">
-        <Link to="/" data-testid="nav-logo" className="flex items-center gap-3">
-          <span className="font-['Playfair_Display'] text-2xl md:text-3xl font-medium tracking-wider text-[#E8DCD0]">
-            Daniel <span className="text-[#C4A265]">Jubile</span>
-          </span>
+        <Link to="/" data-testid="nav-logo" className="flex items-center">
+          <img src={LOGO_URL} alt="House of Daniel Jubile Paris - Luxury Jewelry since 1998" className="h-12 md:h-14 w-auto object-contain rounded-[12px]" />
         </Link>
 
         <div className="hidden md:flex items-center gap-10">
@@ -45,24 +42,6 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="relative">
-            <button data-testid="currency-selector-btn" onClick={() => setCurrencyOpen(!currencyOpen)}
-              className="flex items-center gap-1.5 text-[#E8DCD0]/70 hover:text-[#C4A265] transition-colors duration-300">
-              <Globe size={18} />
-              <span className="text-xs tracking-wider font-medium">{currency}</span>
-            </button>
-            {currencyOpen && (
-              <div className="absolute top-full right-0 mt-3 bg-[#3A0A18] border border-[#C4A265]/20 rounded-[20px] p-3 min-w-[160px] max-h-[300px] overflow-y-auto shadow-xl z-50">
-                {availableCurrencies.map(c => (
-                  <button key={c} onClick={() => { setCurrency(c); setCurrencyOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-[14px] text-sm transition-colors duration-200 ${c === currency ? "bg-[#C4A265]/15 text-[#C4A265]" : "text-[#E8DCD0]/60 hover:bg-[#C4A265]/5 hover:text-[#E8DCD0]"}`}>
-                    {c}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
           <Link to="/cart" data-testid="nav-cart-btn" className="relative text-[#E8DCD0]/70 hover:text-[#C4A265] transition-colors duration-300">
             <ShoppingBag size={22} />
             {itemCount > 0 && (
