@@ -18,6 +18,7 @@ import AdminProducts from "@/pages/admin/AdminProducts";
 import AdminOrders from "@/pages/admin/AdminOrders";
 import AdminPromotions from "@/pages/admin/AdminPromotions";
 import AdminChat from "@/pages/admin/AdminChat";
+import AdminReviews from "@/pages/admin/AdminReviews";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
