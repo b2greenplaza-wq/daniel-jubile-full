@@ -149,11 +149,11 @@
 
 /* Button glow */
 .btn-glow {
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
-  transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 0 20px rgba(212, 168, 83, 0.25), 0 0 40px rgba(212, 168, 83, 0.08);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 .btn-glow:hover {
-  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 30px rgba(212, 168, 83, 0.45), 0 0 60px rgba(212, 168, 83, 0.15);
   transform: scale(1.03);
 }
 
