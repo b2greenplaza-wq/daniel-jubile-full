@@ -37,10 +37,10 @@ const AdminLayout = ({ children }) => {
       {/* Sidebar */}
       <aside className={`admin-sidebar fixed lg:sticky top-0 left-0 h-screen w-64 z-50 flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div className="p-6 border-b border-[#C4A265]/10">
-          <Link to="/" className="font-['Playfair_Display'] text-xl text-[#E8DCD0]">
-            Daniel <span className="text-[#C4A265]">Jubile</span>
+          <Link to="/" className="block">
+            <img src="https://customer-assets.emergentagent.com/job_burgundy-brilliance/artifacts/jjic12zi_Daniel%20Jubile%20logo%20new.jpg" alt="Daniel Jubile" className="h-10 w-auto rounded-[8px]" />
           </Link>
-          <p className="text-[10px] tracking-[0.2em] uppercase text-[#C4A265]/50 mt-1">Admin Panel</p>
+          <p className="text-[10px] tracking-[0.2em] uppercase text-[#C4A265]/50 mt-2">Admin Panel</p>
         </div>
         <nav className="flex-1 p-4 space-y-1.5">
           {links.map(l => (
