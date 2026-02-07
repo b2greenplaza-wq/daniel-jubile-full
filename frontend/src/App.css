@@ -84,10 +84,44 @@
 
 /* Gold text gradient */
 .gold-text {
-  background: linear-gradient(135deg, #D4A853, #EACF8F, #D4A853);
+  background: linear-gradient(135deg, #D4A853, #F0D88A, #D4A853);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Shining gold shimmer */
+.gold-shine {
+  background: linear-gradient(110deg, #D4A853 0%, #F0D88A 35%, #FFFBE6 50%, #F0D88A 65%, #D4A853 100%);
+  background-size: 300% 100%;
+  animation: goldShine 4s ease-in-out infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes goldShine {
+  0% { background-position: 100% center; }
+  50% { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+/* Shining gold button */
+.btn-gold-shine {
+  background: linear-gradient(110deg, #D4A853, #F0D88A, #D4A853);
+  background-size: 200% 100%;
+  animation: goldBtnShine 3s ease-in-out infinite;
+  color: #2E0812;
+}
+@keyframes goldBtnShine {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+/* Gold border glow */
+.gold-border-glow {
+  border: 1px solid rgba(212, 168, 83, 0.3);
+  box-shadow: 0 0 15px rgba(212, 168, 83, 0.08), inset 0 0 15px rgba(212, 168, 83, 0.03);
 }
 
 /* Product card hover */
