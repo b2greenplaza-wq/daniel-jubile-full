@@ -27,6 +27,7 @@ const AdminLayout = ({ children }) => {
     { to: "/admin/products", icon: Package, label: "Products" },
     { to: "/admin/orders", icon: ShoppingCart, label: "Orders" },
     { to: "/admin/promotions", icon: Tag, label: "Promotions" },
+    { to: "/admin/reviews", icon: Star, label: "Reviews" },
     { to: "/admin/chat", icon: MessageCircle, label: "Chat", badge: unread },
   ];
 
