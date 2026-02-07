@@ -76,7 +76,7 @@ export const ChatWidget = () => {
   }
 
   return (
-    <div data-testid="chat-widget-panel" className="fixed bottom-6 right-6 z-50 w-[360px] max-w-[calc(100vw-48px)] bg-[#2A0510] border border-[#D4AF37]/20 rounded-[24px] shadow-2xl flex flex-col overflow-hidden animate-fade-in-up" style={{ maxHeight: "500px" }}>
+    <div data-testid="chat-widget-panel" className="fixed bottom-6 right-6 z-[9999] w-[360px] max-w-[calc(100vw-48px)] bg-[#2A0510] border border-[#D4AF37]/20 rounded-[24px] shadow-2xl flex flex-col overflow-hidden animate-fade-in-up" style={{ maxHeight: "500px" }}>
       <div className="flex items-center justify-between p-4 border-b border-[#D4AF37]/10 bg-[#4A0B20]">
         <div>
           <h4 className="font-['Playfair_Display'] text-sm text-[#F5E6D3]">Daniel Jubile</h4>
