@@ -112,8 +112,12 @@ export default function AdminProducts() {
             <Plus size={16} /> New Product
           </button>
           {selected.length > 0 && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-[#C4A265] text-xs">{selected.length} selected</span>
+              <button onClick={() => setBulkEditMode(true)}
+                className="bg-[#C4A265] text-[#3A0A18] rounded-full px-4 py-2 text-xs font-medium hover:bg-[#D4C5A8] transition-colors">
+                Bulk Edit
+              </button>
               <button onClick={() => handleBulkUpdate({ featured: true })}
                 className="border border-[#C4A265]/30 text-[#C4A265] rounded-full px-4 py-2 text-xs hover:bg-[#C4A265]/10 transition-colors">
                 Set Featured
@@ -124,6 +128,50 @@ export default function AdminProducts() {
               </button>
             </div>
           )}
+        </div>
+
+        {/* Bulk Edit Panel */}
+        {bulkEditMode && selected.length > 0 && (
+          <div data-testid="bulk-edit-panel" className="bg-[#3A0A18] border border-[#C4A265]/15 rounded-[24px] p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-['Playfair_Display'] text-base text-[#E8DCD0]">Bulk Edit {selected.length} Products</h3>
+              <button onClick={() => setBulkEditMode(false)} className="text-[#E8DCD0]/30 hover:text-[#C4A265]"><X size={16} /></button>
+            </div>
+            <p className="text-[#E8DCD0]/40 text-xs mb-4">Leave fields empty to skip. Only filled fields will be updated.</p>
+            <div className="grid md:grid-cols-3 gap-4 mb-4">
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#E8DCD0]/40 mb-1 block">New Price (USD)</label>
+                <input data-testid="bulk-price-input" type="number" step="0.01" value={bulkPrice} onChange={e => setBulkPrice(e.target.value)}
+                  placeholder="Leave empty to skip" className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/20 rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#C4A265]/40" />
+              </div>
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#E8DCD0]/40 mb-1 block">New Stock</label>
+                <input data-testid="bulk-stock-input" type="number" value={bulkStock} onChange={e => setBulkStock(e.target.value)}
+                  placeholder="Leave empty to skip" className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/20 rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#C4A265]/40" />
+              </div>
+              <div>
+                <label className="text-[10px] uppercase tracking-wider text-[#E8DCD0]/40 mb-1 block">Category</label>
+                <select value={bulkCategory} onChange={e => setBulkCategory(e.target.value)}
+                  className="w-full bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] rounded-[16px] px-4 py-2.5 text-sm outline-none focus:border-[#C4A265]/40">
+                  <option value="">-- Skip --</option>
+                  <option value="rings">Rings</option><option value="necklaces">Necklaces</option>
+                  <option value="earrings">Earrings</option><option value="bracelets">Bracelets</option>
+                </select>
+              </div>
+            </div>
+            <button data-testid="bulk-apply-btn" onClick={() => {
+              const updates = {};
+              if (bulkPrice) updates.base_price = parseFloat(bulkPrice);
+              if (bulkStock) updates.stock = parseInt(bulkStock);
+              if (bulkCategory) updates.category = bulkCategory;
+              if (Object.keys(updates).length === 0) { toast.error("Fill at least one field"); return; }
+              handleBulkUpdate(updates);
+              setBulkEditMode(false); setBulkPrice(""); setBulkStock(""); setBulkCategory("");
+            }} className="bg-[#C4A265] text-[#3A0A18] rounded-full px-6 py-2.5 text-sm font-medium tracking-wider hover:bg-[#D4C5A8] transition-colors">
+              Apply to {selected.length} Products
+            </button>
+          </div>
+        )}
         </div>
 
         {/* Product Form */}
