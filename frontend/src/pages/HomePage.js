@@ -70,16 +70,22 @@ export default function HomePage() {
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-          <img src={LOGO_URL} alt="House of Daniel Jubile Paris" className="h-24 md:h-32 w-auto mx-auto mb-8 rounded-[16px] animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }} />
+          <div className="mb-8 animate-fade-in-up opacity-0" style={{ animationDelay: "0.1s", animationFillMode: "forwards" }}>
+            <p className="text-[#E8DCD0]/50 text-[10px] tracking-[0.4em] uppercase mb-3">House of</p>
+            <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl lg:text-8xl gold-shine leading-[1.05] mb-2">
+              Daniel Jubile
+            </h1>
+            <p className="text-[#E8DCD0]/40 text-[10px] tracking-[0.5em] uppercase">Paris</p>
+          </div>
           <p className="text-[#D4A853] text-xs tracking-[0.3em] uppercase mb-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
             Handcrafted Luxury Since 1998
           </p>
-          <p className="text-[#E8DCD0]/60 text-base md:text-lg tracking-wide leading-relaxed mb-10 max-w-xl mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
+          <p className="text-[#E8DCD0]/55 text-base md:text-lg tracking-wide leading-relaxed mb-10 max-w-xl mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
             Where timeless artistry meets modern luxury. Every piece handcrafted with passion for extraordinary moments.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.8s", animationFillMode: "forwards" }}>
             <Link to="/shop" data-testid="hero-shop-btn"
-              className="bg-[#D4A853] text-[#2E0812] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#EACF8F] transition-colors duration-300">
+              className="btn-gold-shine rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2">
               Explore Collection <ArrowRight size={16} />
             </Link>
             <Link to="/contact" data-testid="hero-contact-btn"
