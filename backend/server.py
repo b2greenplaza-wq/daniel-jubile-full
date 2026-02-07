@@ -784,6 +784,21 @@ async def startup():
         await db.exchange_rates.insert_one(DEFAULT_RATES)
         logger.info("Seeded exchange rates")
 
+    # Seed reviews if empty
+    review_count = await db.reviews.count_documents({})
+    if review_count == 0:
+        products = await db.products.find({}, {"_id": 0, "id": 1, "name": 1}).to_list(10)
+        seed_reviews = [
+            {"id": str(uuid.uuid4()), "product_id": products[0]["id"] if products else "", "customer_name": "Sarah M.", "rating": 5, "title": "Absolutely Breathtaking", "text": "The craftsmanship is beyond anything I've ever seen. My fiance was in tears when she saw this ring. Worth every penny.", "images": [], "approved": True, "created_at": datetime.now(timezone.utc).isoformat()},
+            {"id": str(uuid.uuid4()), "product_id": products[1]["id"] if len(products) > 1 else "", "customer_name": "James R.", "rating": 5, "title": "A True Heirloom Piece", "text": "Purchased for our 25th anniversary. The necklace arrived in stunning packaging and the quality speaks for itself. My wife hasn't taken it off since.", "images": [], "approved": True, "created_at": datetime.now(timezone.utc).isoformat()},
+            {"id": str(uuid.uuid4()), "product_id": products[2]["id"] if len(products) > 2 else "", "customer_name": "Amira K.", "rating": 5, "title": "Dubai Quality, Personal Touch", "text": "I've bought from Cartier and Bulgari, but Daniel Jubile's handcrafted approach gives each piece a soul. The sapphire ring is magnificent.", "images": [], "approved": True, "created_at": datetime.now(timezone.utc).isoformat()},
+            {"id": str(uuid.uuid4()), "product_id": products[3]["id"] if len(products) > 3 else "", "customer_name": "Emily W.", "rating": 5, "title": "Elegant Beyond Words", "text": "These earrings catch the light beautifully. I receive compliments every time I wear them. The pearl quality is exceptional.", "images": [], "approved": True, "created_at": datetime.now(timezone.utc).isoformat()},
+            {"id": str(uuid.uuid4()), "product_id": products[4]["id"] if len(products) > 4 else "", "customer_name": "Michael T.", "rating": 5, "title": "Master Craftsman at Work", "text": "You can tell each piece is made by hand with genuine passion. The bracelet is a statement piece that elevates any outfit.", "images": [], "approved": True, "created_at": datetime.now(timezone.utc).isoformat()},
+        ]
+        for r in seed_reviews:
+            await db.reviews.insert_one(r)
+        logger.info("Seeded reviews")
+
     # Create indexes
     await db.products.create_index("id", unique=True)
     await db.products.create_index("category")
