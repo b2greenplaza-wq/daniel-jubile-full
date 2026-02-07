@@ -47,8 +47,8 @@ html {
 body {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
-  background-color: #5D0E28;
-  color: #F5E6D3;
+  background-color: #6B1530;
+  color: #E8DCD0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -71,7 +71,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #2A0510;
+  background: #3A0A18;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(212, 175, 55, 0.3);
@@ -84,7 +84,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Selection */
 ::selection {
   background: rgba(212, 175, 55, 0.3);
-  color: #F5E6D3;
+  color: #E8DCD0;
 }
 
 /* Focus styles */

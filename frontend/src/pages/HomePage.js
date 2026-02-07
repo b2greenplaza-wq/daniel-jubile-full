@@ -38,7 +38,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#5D0E28]">
+    <div className="min-h-screen bg-[#6B1530]">
       <Navbar />
 
       {/* Hero */}
@@ -49,22 +49,22 @@ export default function HomePage() {
           <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-          <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-6 animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }}>
+          <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-6 animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s", animationFillMode: "forwards" }}>
             Luxury Jewelry House
           </p>
-          <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl lg:text-8xl text-[#F5E6D3] leading-[1.1] mb-6 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
-            Daniel <span className="italic text-[#D4AF37]">Jubile</span>
+          <h1 className="font-['Playfair_Display'] text-5xl md:text-7xl lg:text-8xl text-[#E8DCD0] leading-[1.1] mb-6 animate-fade-in-up opacity-0" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
+            Daniel <span className="italic text-[#C4A265]">Jubile</span>
           </h1>
-          <p className="text-[#F5E6D3]/60 text-base md:text-lg tracking-wide leading-relaxed mb-10 max-w-xl mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
+          <p className="text-[#E8DCD0]/60 text-base md:text-lg tracking-wide leading-relaxed mb-10 max-w-xl mx-auto animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
             Where timeless artistry meets modern luxury. Discover extraordinary pieces crafted for extraordinary moments.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up opacity-0" style={{ animationDelay: "0.8s", animationFillMode: "forwards" }}>
             <Link to="/shop" data-testid="hero-shop-btn"
-              className="bg-[#D4AF37] text-[#2A0510] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#F7E7CE] transition-colors duration-300">
+              className="bg-[#C4A265] text-[#3A0A18] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#D4C5A8] transition-colors duration-300">
               Explore Collection <ArrowRight size={16} />
             </Link>
             <Link to="/contact" data-testid="hero-contact-btn"
-              className="border border-[#D4AF37]/50 text-[#D4AF37] rounded-full px-10 py-4 text-sm font-medium tracking-wider hover:bg-[#D4AF37]/10 transition-colors duration-300">
+              className="border border-[#C4A265]/50 text-[#C4A265] rounded-full px-10 py-4 text-sm font-medium tracking-wider hover:bg-[#C4A265]/10 transition-colors duration-300">
               Book Consultation
             </Link>
           </div>
@@ -75,8 +75,8 @@ export default function HomePage() {
       <section data-testid="categories-section" className="py-24 md:py-32">
         <div className="container-luxury">
           <div className="text-center mb-16">
-            <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-3">Collections</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#F5E6D3]">Shop by Category</h2>
+            <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Collections</p>
+            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Shop by Category</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {categories.map((cat, i) => (
@@ -84,9 +84,9 @@ export default function HomePage() {
                 className="group relative aspect-[3/4] rounded-[24px] overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.15}s`, animationFillMode: "forwards" }}>
                 <img src={cat.image} alt={`${cat.name} - Daniel Jubile luxury ${cat.name.toLowerCase()} collection`}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2A0510]/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#3A0A18]/90 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
-                  <h3 className="font-['Playfair_Display'] text-xl text-[#F5E6D3] group-hover:text-[#D4AF37] transition-colors duration-300">{cat.name}</h3>
+                  <h3 className="font-['Playfair_Display'] text-xl text-[#E8DCD0] group-hover:text-[#C4A265] transition-colors duration-300">{cat.name}</h3>
                 </div>
               </Link>
             ))}
@@ -95,16 +95,16 @@ export default function HomePage() {
       </section>
 
       {/* Featured Products */}
-      <section data-testid="featured-section" className="py-24 bg-[#4A0B20]/30">
+      <section data-testid="featured-section" className="py-24 bg-[#571224]/30">
         <div className="container-luxury">
           <div className="text-center mb-16">
-            <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-3">Curated Selection</p>
-            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#F5E6D3]">Featured Pieces</h2>
+            <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Curated Selection</p>
+            <h2 className="font-['Playfair_Display'] text-3xl md:text-4xl text-[#E8DCD0]">Featured Pieces</h2>
           </div>
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[1,2,3,4].map(i => (
-                <div key={i} className="aspect-square rounded-[24px] bg-[#4A0B20] animate-pulse" />
+                <div key={i} className="aspect-square rounded-[24px] bg-[#571224] animate-pulse" />
               ))}
             </div>
           ) : (
@@ -118,7 +118,7 @@ export default function HomePage() {
           )}
           <div className="text-center mt-12">
             <Link to="/shop" data-testid="view-all-btn"
-              className="inline-flex items-center gap-2 border border-[#D4AF37]/40 text-[#D4AF37] rounded-full px-8 py-3.5 text-sm tracking-wider hover:bg-[#D4AF37]/10 transition-colors duration-300">
+              className="inline-flex items-center gap-2 border border-[#C4A265]/40 text-[#C4A265] rounded-full px-8 py-3.5 text-sm tracking-wider hover:bg-[#C4A265]/10 transition-colors duration-300">
               View All Pieces <ArrowRight size={16} />
             </Link>
           </div>
@@ -130,12 +130,12 @@ export default function HomePage() {
         <div className="container-luxury">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {features.map((f, i) => (
-              <div key={f.title} className="flex flex-col items-center text-center p-6 rounded-[24px] border border-[#D4AF37]/5 hover:border-[#D4AF37]/15 transition-colors duration-500 animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.15}s`, animationFillMode: "forwards" }}>
-                <div className="w-14 h-14 rounded-full bg-[#D4AF37]/10 flex items-center justify-center mb-5">
-                  <f.icon size={24} className="text-[#D4AF37]" />
+              <div key={f.title} className="flex flex-col items-center text-center p-6 rounded-[24px] border border-[#C4A265]/5 hover:border-[#C4A265]/15 transition-colors duration-500 animate-fade-in-up opacity-0" style={{ animationDelay: `${i * 0.15}s`, animationFillMode: "forwards" }}>
+                <div className="w-14 h-14 rounded-full bg-[#C4A265]/10 flex items-center justify-center mb-5">
+                  <f.icon size={24} className="text-[#C4A265]" />
                 </div>
-                <h3 className="font-['Playfair_Display'] text-base mb-2 text-[#F5E6D3]">{f.title}</h3>
-                <p className="text-[#F5E6D3]/40 text-xs leading-relaxed tracking-wide">{f.desc}</p>
+                <h3 className="font-['Playfair_Display'] text-base mb-2 text-[#E8DCD0]">{f.title}</h3>
+                <p className="text-[#E8DCD0]/40 text-xs leading-relaxed tracking-wide">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -143,13 +143,13 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-[#2A0510]">
+      <section className="py-24 bg-[#3A0A18]">
         <div className="container-luxury text-center">
-          <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl text-[#F5E6D3] mb-6">Begin Your Story</h2>
-          <p className="text-[#F5E6D3]/50 text-base md:text-lg max-w-xl mx-auto mb-10 tracking-wide leading-relaxed">
+          <h2 className="font-['Playfair_Display'] text-3xl md:text-5xl text-[#E8DCD0] mb-6">Begin Your Story</h2>
+          <p className="text-[#E8DCD0]/50 text-base md:text-lg max-w-xl mx-auto mb-10 tracking-wide leading-relaxed">
             Every masterpiece begins with a vision. Let us craft something extraordinary for you.
           </p>
-          <Link to="/contact" className="bg-[#D4AF37] text-[#2A0510] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#F7E7CE] transition-colors duration-300">
+          <Link to="/contact" className="bg-[#C4A265] text-[#3A0A18] rounded-full px-10 py-4 text-sm font-medium tracking-wider btn-glow inline-flex items-center gap-2 hover:bg-[#D4C5A8] transition-colors duration-300">
             Contact Us <ArrowRight size={16} />
           </Link>
         </div>

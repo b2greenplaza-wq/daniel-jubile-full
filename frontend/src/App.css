@@ -44,7 +44,7 @@
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, #D4AF37 0%, #F7E7CE 50%, #D4AF37 100%);
+  background: linear-gradient(90deg, #C4A265 0%, #D4C5A8 50%, #C4A265 100%);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
   -webkit-background-clip: text;
@@ -84,7 +84,7 @@
 
 /* Gold text gradient */
 .gold-text {
-  background: linear-gradient(135deg, #D4AF37, #F7E7CE, #D4AF37);
+  background: linear-gradient(135deg, #C4A265, #D4C5A8, #C4A265);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -101,8 +101,8 @@
 
 /* Sale badge */
 .sale-badge {
-  background: linear-gradient(135deg, #D4AF37, #B8962E);
-  color: #2A0510;
+  background: linear-gradient(135deg, #C4A265, #A88B50);
+  color: #3A0A18;
   font-weight: 600;
   font-size: 0.75rem;
   padding: 4px 14px;
@@ -147,7 +147,7 @@
 
 /* Admin sidebar */
 .admin-sidebar {
-  background: #2A0510;
+  background: #3A0A18;
   border-right: 1px solid rgba(212, 175, 55, 0.1);
 }
 
@@ -161,7 +161,7 @@
 .admin-sidebar-link:hover,
 .admin-sidebar-link.active {
   background: rgba(212, 175, 55, 0.1);
-  color: #D4AF37;
+  color: #C4A265;
 }
 
 /* Chat bubble */

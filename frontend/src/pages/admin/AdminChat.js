@@ -83,26 +83,26 @@ export default function AdminChat() {
     <AdminLayout>
       <div data-testid="admin-chat" className="flex gap-4 h-[calc(100vh-120px)]">
         {/* Rooms */}
-        <div className="w-72 bg-[#2A0510] border border-[#D4AF37]/10 rounded-[24px] overflow-hidden flex flex-col flex-shrink-0">
-          <div className="p-4 border-b border-[#D4AF37]/10">
-            <h3 className="font-['Playfair_Display'] text-sm text-[#F5E6D3]">Conversations</h3>
+        <div className="w-72 bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] overflow-hidden flex flex-col flex-shrink-0">
+          <div className="p-4 border-b border-[#C4A265]/10">
+            <h3 className="font-['Playfair_Display'] text-sm text-[#E8DCD0]">Conversations</h3>
           </div>
           <div className="flex-1 overflow-y-auto">
             {rooms.length === 0 ? (
-              <div className="p-6 text-center text-[#F5E6D3]/20 text-sm">No conversations yet</div>
+              <div className="p-6 text-center text-[#E8DCD0]/20 text-sm">No conversations yet</div>
             ) : (
               rooms.map(room => (
                 <button key={room.id} data-testid={`chat-room-${room.id}`}
                   onClick={() => setActiveRoom(room.id)}
-                  className={`w-full text-left p-4 border-b border-[#D4AF37]/5 hover:bg-[#4A0B20]/30 transition-colors ${activeRoom === room.id ? "bg-[#4A0B20]/50" : ""}`}>
+                  className={`w-full text-left p-4 border-b border-[#C4A265]/5 hover:bg-[#571224]/30 transition-colors ${activeRoom === room.id ? "bg-[#571224]/50" : ""}`}>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm text-[#F5E6D3] truncate">{room.customer_name || "Guest"}</span>
+                    <span className="text-sm text-[#E8DCD0] truncate">{room.customer_name || "Guest"}</span>
                     {room.unread_admin > 0 && (
-                      <span className="bg-[#D4AF37] text-[#2A0510] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{room.unread_admin}</span>
+                      <span className="bg-[#C4A265] text-[#3A0A18] text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">{room.unread_admin}</span>
                     )}
                   </div>
-                  <p className="text-xs text-[#F5E6D3]/30 truncate">{room.last_message}</p>
-                  <p className="text-[10px] text-[#F5E6D3]/20 mt-1">{room.customer_email}</p>
+                  <p className="text-xs text-[#E8DCD0]/30 truncate">{room.last_message}</p>
+                  <p className="text-[10px] text-[#E8DCD0]/20 mt-1">{room.customer_email}</p>
                 </button>
               ))
             )}
@@ -110,9 +110,9 @@ export default function AdminChat() {
         </div>
 
         {/* Chat */}
-        <div className="flex-1 bg-[#2A0510] border border-[#D4AF37]/10 rounded-[24px] overflow-hidden flex flex-col">
+        <div className="flex-1 bg-[#3A0A18] border border-[#C4A265]/10 rounded-[24px] overflow-hidden flex flex-col">
           {!activeRoom ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-[#F5E6D3]/20">
+            <div className="flex-1 flex flex-col items-center justify-center text-[#E8DCD0]/20">
               <MessageCircle size={40} className="mb-3" />
               <p className="text-sm">Select a conversation</p>
             </div>
@@ -120,21 +120,21 @@ export default function AdminChat() {
             <>
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {messages.map(m => (
-                  <div key={m.id} className={`max-w-[70%] p-3.5 text-sm ${m.sender_type === "customer" ? "chat-bubble-customer self-start text-[#F5E6D3] mr-auto" : "chat-bubble-admin self-end text-[#F5E6D3] ml-auto"}`}>
-                    <p className="text-[10px] text-[#D4AF37]/60 mb-1">{m.sender_name}</p>
+                  <div key={m.id} className={`max-w-[70%] p-3.5 text-sm ${m.sender_type === "customer" ? "chat-bubble-customer self-start text-[#E8DCD0] mr-auto" : "chat-bubble-admin self-end text-[#E8DCD0] ml-auto"}`}>
+                    <p className="text-[10px] text-[#C4A265]/60 mb-1">{m.sender_name}</p>
                     <p className="leading-relaxed">{m.message}</p>
-                    <p className="text-[9px] text-[#F5E6D3]/20 mt-1">{m.timestamp ? new Date(m.timestamp).toLocaleTimeString() : ""}</p>
+                    <p className="text-[9px] text-[#E8DCD0]/20 mt-1">{m.timestamp ? new Date(m.timestamp).toLocaleTimeString() : ""}</p>
                   </div>
                 ))}
                 <div ref={messagesEnd} />
               </div>
-              <div className="p-4 border-t border-[#D4AF37]/10 flex gap-3">
+              <div className="p-4 border-t border-[#C4A265]/10 flex gap-3">
                 <input data-testid="admin-chat-input" value={input} onChange={e => setInput(e.target.value)}
                   onKeyDown={e => e.key === "Enter" && sendMessage()}
                   placeholder="Type your reply..."
-                  className="flex-1 bg-[#5D0E28] border border-[#D4AF37]/15 text-[#F5E6D3] placeholder:text-[#F5E6D3]/25 rounded-full px-5 py-3 text-sm outline-none focus:border-[#D4AF37]/40" />
+                  className="flex-1 bg-[#6B1530] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-full px-5 py-3 text-sm outline-none focus:border-[#C4A265]/40" />
                 <button data-testid="admin-chat-send" onClick={sendMessage}
-                  className="bg-[#D4AF37] text-[#2A0510] w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#F7E7CE] transition-colors">
+                  className="bg-[#C4A265] text-[#3A0A18] w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#D4C5A8] transition-colors">
                   <Send size={16} />
                 </button>
               </div>

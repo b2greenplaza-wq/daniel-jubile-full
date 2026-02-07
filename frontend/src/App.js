@@ -21,7 +21,7 @@ import AdminChat from "@/pages/admin/AdminChat";
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="min-h-screen bg-[#5D0E28] flex items-center justify-center"><div className="animate-pulse-gold w-12 h-12 rounded-full bg-[#D4AF37]/20" /></div>;
+  if (loading) return <div className="min-h-screen bg-[#6B1530] flex items-center justify-center"><div className="animate-pulse-gold w-12 h-12 rounded-full bg-[#C4A265]/20" /></div>;
   if (!user || user.role !== "admin") return <Navigate to="/admin/login" replace />;
   return children;
 };
@@ -36,8 +36,8 @@ function App() {
               position="top-right"
               toastOptions={{
                 style: {
-                  background: "#4A0B20",
-                  color: "#F5E6D3",
+                  background: "#571224",
+                  color: "#E8DCD0",
                   border: "1px solid rgba(212,175,55,0.2)",
                   borderRadius: "20px",
                   fontFamily: "Montserrat, sans-serif",

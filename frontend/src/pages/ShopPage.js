@@ -43,16 +43,16 @@ export default function ShopPage() {
   }, [activeCategory]);
 
   return (
-    <div className="min-h-screen bg-[#5D0E28]">
+    <div className="min-h-screen bg-[#6B1530]">
       <Navbar />
       
       <section className="pt-28 pb-12 md:pt-36 md:pb-16">
         <div className="container-luxury text-center">
-          <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-3">Our Collection</p>
-          <h1 data-testid="shop-title" className="font-['Playfair_Display'] text-4xl md:text-5xl text-[#F5E6D3] mb-4">
+          <p className="text-[#C4A265] text-xs tracking-[0.3em] uppercase mb-3">Our Collection</p>
+          <h1 data-testid="shop-title" className="font-['Playfair_Display'] text-4xl md:text-5xl text-[#E8DCD0] mb-4">
             {activeCategory === "all" ? "All Pieces" : activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)}
           </h1>
-          <p className="text-[#F5E6D3]/50 text-sm tracking-wide">{total} exquisite pieces</p>
+          <p className="text-[#E8DCD0]/50 text-sm tracking-wide">{total} exquisite pieces</p>
         </div>
       </section>
 
@@ -61,18 +61,18 @@ export default function ShopPage() {
           {/* Search */}
           <div className="flex flex-col md:flex-row items-center gap-4 mb-8">
             <div className="relative flex-1 w-full">
-              <Search size={18} className="absolute left-5 top-1/2 -translate-y-1/2 text-[#F5E6D3]/30" />
+              <Search size={18} className="absolute left-5 top-1/2 -translate-y-1/2 text-[#E8DCD0]/30" />
               <input data-testid="shop-search" value={search} onChange={e => setSearch(e.target.value)}
                 placeholder="Search jewelry..."
-                className="w-full bg-[#2A0510] border border-[#D4AF37]/15 text-[#F5E6D3] placeholder:text-[#F5E6D3]/25 rounded-full pl-12 pr-10 py-3.5 text-sm outline-none focus:border-[#D4AF37]/40 transition-colors" />
+                className="w-full bg-[#3A0A18] border border-[#C4A265]/15 text-[#E8DCD0] placeholder:text-[#E8DCD0]/25 rounded-full pl-12 pr-10 py-3.5 text-sm outline-none focus:border-[#C4A265]/40 transition-colors" />
               {search && (
-                <button onClick={() => setSearch("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#F5E6D3]/30 hover:text-[#D4AF37]">
+                <button onClick={() => setSearch("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#E8DCD0]/30 hover:text-[#C4A265]">
                   <X size={16} />
                 </button>
               )}
             </div>
             <button data-testid="sale-filter-btn" onClick={() => setShowSaleOnly(!showSaleOnly)}
-              className={`flex items-center gap-2 rounded-full px-6 py-3.5 text-sm tracking-wider border transition-colors duration-300 ${showSaleOnly ? "bg-[#D4AF37] text-[#2A0510] border-[#D4AF37]" : "border-[#D4AF37]/20 text-[#F5E6D3]/60 hover:border-[#D4AF37]/40"}`}>
+              className={`flex items-center gap-2 rounded-full px-6 py-3.5 text-sm tracking-wider border transition-colors duration-300 ${showSaleOnly ? "bg-[#C4A265] text-[#3A0A18] border-[#C4A265]" : "border-[#C4A265]/20 text-[#E8DCD0]/60 hover:border-[#C4A265]/40"}`}>
               <SlidersHorizontal size={16} /> On Sale
             </button>
           </div>
@@ -82,7 +82,7 @@ export default function ShopPage() {
             {categories.map(c => (
               <button key={c} data-testid={`filter-${c}`}
                 onClick={() => setActiveCategory(c)}
-                className={`rounded-full px-6 py-2.5 text-xs tracking-[0.12em] uppercase font-medium transition-colors duration-300 ${activeCategory === c ? "bg-[#D4AF37] text-[#2A0510]" : "border border-[#D4AF37]/20 text-[#F5E6D3]/60 hover:border-[#D4AF37]/40 hover:text-[#F5E6D3]"}`}>
+                className={`rounded-full px-6 py-2.5 text-xs tracking-[0.12em] uppercase font-medium transition-colors duration-300 ${activeCategory === c ? "bg-[#C4A265] text-[#3A0A18]" : "border border-[#C4A265]/20 text-[#E8DCD0]/60 hover:border-[#C4A265]/40 hover:text-[#E8DCD0]"}`}>
                 {c === "all" ? "All" : c}
               </button>
             ))}
@@ -95,14 +95,14 @@ export default function ShopPage() {
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {[1,2,3,4,5,6,7,8].map(i => (
-                <div key={i} className="aspect-[3/4] rounded-[24px] bg-[#4A0B20] animate-pulse" />
+                <div key={i} className="aspect-[3/4] rounded-[24px] bg-[#571224] animate-pulse" />
               ))}
             </div>
           ) : products.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-[#F5E6D3]/40 text-lg">No pieces found</p>
+              <p className="text-[#E8DCD0]/40 text-lg">No pieces found</p>
               <button onClick={() => { setSearch(""); setActiveCategory("all"); setShowSaleOnly(false); }}
-                className="mt-4 text-[#D4AF37] text-sm hover:underline">Clear all filters</button>
+                className="mt-4 text-[#C4A265] text-sm hover:underline">Clear all filters</button>
             </div>
           ) : (
             <div data-testid="products-grid" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
